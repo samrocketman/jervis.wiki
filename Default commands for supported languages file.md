@@ -25,6 +25,8 @@ This is the general description of the supported language format listing default
 }
 ```
 
+### Generic format Legend
+
 1. `language` - is the language that the commands are set up for.  e.g. `groovy`, `python`, `ruby`, `java`, etc.  The language is the root key of the object and will be used to look up default commands for all of the different command generation cases.  The following keys fall under the language.  **Validation:** This key is required.
   1. `defaultKey` - This is the default key which will be used to look up the default commands to be generated.  **Validation:** This key is required.  The value of this key *must* exist as another key in the same level as this key.  e.g. `"somekey"`.
   1. `somekey` - This key is one or more keys in which will, by convention, be named after the build tool the commands are related to.  e.g. `gradle`, `ant`, `maven`, etc.  The sub-keys are related to the [Travis Build Lifecycle][1].  **Validation:** This key is required if it is referenced by any other keys (i.e. referenced by `defaultKey` or a `fallbackKey`).
@@ -38,6 +40,8 @@ This is the general description of the supported language format listing default
     1. `after_success` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
     1. `after_failure` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
     1. `after_script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+
+### Other notes in the Generic formate
 
 If `readFile(/somefile)` is used then it should read the file from the filesystem relative to the root of the repository.  That logic would look something like this...
 
@@ -108,9 +112,8 @@ Now we're going to add another language, `ruby`, to the previous example.  This 
     "ruby": {
         "defaultKey": "rake",
         "rake": {
-            "fileExistsCondition": ["/", "build.gradle"],
             "env": "export BUNDLE_GEMFILE=$PWD/Gemfile",
-            "install": "bundle install --jobs=3 --retry=3 --deployment",
+            "install": "bundle install --jobs=3 --retry=3",
             "script": "bundle exec rake"
         }
     }
