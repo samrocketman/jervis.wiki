@@ -44,6 +44,7 @@ If `readFile(/somefile)` is used then it should read the file from the filesyste
 ```groovy
 x="readFile(/path/to/file.sh)"
 if (x[0..8] == 'readFile(') {
+    //should print "/path/to/file.sh"
     println "Read the file ${x[9..-2]}"
 }
 else {
