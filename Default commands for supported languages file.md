@@ -24,9 +24,10 @@ This is the general description of the supported language format listing default
 }
 ```
 
-* `"language"` - is the language that the commands are set up for.  e.g. `groovy`, `python`, `ruby`, `java`, etc.  The language is the root key of the object and will be used to look up default commands for all of the different command generation cases.  The following keys fall under the language.  **Validation:** This key is required.
-  * `"defaultKey"` - This is the default key which will be used to look up the default commands to be generated.  **Validation:** This key is required.  The value of this key *must* exist as another key in the same level as this key.
-  * `"somekey"` - This key is one or more keys in which will, by convention, be named after the build tool the commands are related to.  e.g. `gradle`, `ant`, `maven`, etc.  
+* `language` - is the language that the commands are set up for.  e.g. `groovy`, `python`, `ruby`, `java`, etc.  The language is the root key of the object and will be used to look up default commands for all of the different command generation cases.  The following keys fall under the language.  **Validation:** This key is required.
+  * `defaultKey` - This is the default key which will be used to look up the default commands to be generated.  **Validation:** This key is required.  The value of this key *must* exist as another key in the same level as this key.
+  * `somekey` - This key is one or more keys in which will, by convention, be named after the build tool the commands are related to.  e.g. `gradle`, `ant`, `maven`, etc.  The sub-keys are related to the [Travis Build Lifecycle](http://docs.travis-ci.com/user/build-configuration/#Build-Lifecycle).  **Validation:** This key is required if it is referenced by any other keys (i.e. referenced by `defaultKey` or `fallbackKey`).
+    * some stuff
 
 # A more specific formatted example
 
