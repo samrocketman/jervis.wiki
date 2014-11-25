@@ -9,6 +9,7 @@ This is the general description of the supported language format listing default
         "somekey": {
             "fileExistsCondition": ["/root/path", "somefile"],
             "fallbackKey": "some other key",
+            "env": "export somevar=value"
             "before_install": "some command",
             "install": "some command",
             "before_script": "some command",
@@ -26,42 +27,17 @@ This is the general description of the supported language format listing default
 
 * `language` - is the language that the commands are set up for.  e.g. `groovy`, `python`, `ruby`, `java`, etc.  The language is the root key of the object and will be used to look up default commands for all of the different command generation cases.  The following keys fall under the language.  **Validation:** This key is required.
   * `defaultKey` - This is the default key which will be used to look up the default commands to be generated.  **Validation:** This key is required.  The value of this key *must* exist as another key in the same level as this key.
-  * `somekey` - This key is one or more keys in which will, by convention, be named after the build tool the commands are related to.  e.g. `gradle`, `ant`, `maven`, etc.  The sub-keys are related to the [Travis Build Lifecycle](http://docs.travis-ci.com/user/build-configuration/#Build-Lifecycle).  **Validation:** This key is required if it is referenced by any other keys (i.e. referenced by `defaultKey` or `fallbackKey`).
-    * `fileExistsCondition` - This contains a list with only two elements.  The first element is a folder path relative to the root of the git repository.  The second element is the name of a file to check for existence.  If the file exists then it uses the default commands in this parent key.  **Validation**: The first character of the first element must always be a `/`.  The length of this list must always be `2`.
-
-# A more specific formatted example
-
-Here's an example of our supported language key when we're supporting just the `groovy` language based on ["Building a Groovy project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/groovy/).
-
-```json
-{
-    "groovy": {
-        "defaultKey": "gradle",
-        "gradle": {
-            "fileExistsCondition": ["/", "build.gradle"],
-            "fallbackKey": "maven",
-            "before_install": "",
-            "install": "gradle assemble",
-            "before_script": "",
-            "script": "gradle check",
-            "after_success": "",
-            "after_failure": "",
-            "after_script": "",
-        },
-        "maven": {
-            "fileExistsCondition": ["/", "pom.xml"],
-            "fallbackKey": "ant",
-            "install": "mvn install -DskipTests=true",
-            "script": "mvn test",
-        },
-        "ant": {
-            "fileExistsCondition": ["/", "pom.xml"],
-            "install": "mvn install -DskipTests=true",
-            "script": "mvn test",
-        }
-    }
-}
-```
+  * `somekey` - This key is one or more keys in which will, by convention, be named after the build tool the commands are related to.  e.g. `gradle`, `ant`, `maven`, etc.  The sub-keys are related to the [Travis Build Lifecycle][1].  **Validation:** This key is required if it is referenced by any other keys (i.e. referenced by `defaultKey` or a `fallbackKey`).
+    * `fileExistsCondition` - This contains a list with only two elements.  The first element is a folder path relative to the root of the git repository.  The second element is the name of a file to check for existence.  If the file exists then it uses the default commands in this parent key.  If the file does not exists then it will use the `fallbackKey` to try to fall back to another key, otherwise it will not continue.  **Validation:** This key is required.  The first character of the first element must always be a `/`.  The length of this list must always be `2`.
+    * `fallbackKey` - Reference a key that the program should fall back to for other defaults.  **Validation:** This key is optional.  If this key exists then the fallback key, `"some other key"`, *must* exist.
+    * `env` - Used to set any environment variables which will be included before the `before_install` step is executed.  **Validation:** This key is optional.
+    * `before_install` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+    * `install` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+    * `before_script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+    * `script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+    * `after_success` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+    * `after_failure` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
+    * `after_script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
 
 If `readFile(/somefile)` is used then it should read the file from the filesystem relative to the root of the repository.  That logic would look something like this...
 
@@ -74,3 +50,72 @@ else {
     println "Handle the string as a script on a single line."
 }
 ```
+
+# A more specific formatted example
+
+Here's an example of our supported language key when we're supporting just the `groovy` language.  This example is based on the ["Building a Groovy Project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/groovy/).  In the groovy project docs it first tries gradle, then falls back to maven, and finally falls back to ant.  The following represents that.
+
+```json
+{
+    "groovy": {
+        "defaultKey": "gradle",
+        "gradle": {
+            "fileExistsCondition": ["/", "build.gradle"],
+            "fallbackKey": "maven",
+            "install": "gradle assemble",
+            "script": "gradle check"
+        },
+        "maven": {
+            "fileExistsCondition": ["/", "pom.xml"],
+            "fallbackKey": "ant",
+            "install": "mvn install -DskipTests=true",
+            "script": "mvn test",
+        },
+        "ant": {
+            "fileExistsCondition": ["/", "build.xml"],
+            "script": "ant test",
+        }
+    }
+}
+```
+
+# An example with two supported languages
+
+Now we're going to add another language, `ruby`, to the previous example.  This example is based on the ["Building a Ruby Project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/ruby/).
+
+```json
+{
+    "groovy": {
+        "defaultKey": "gradle",
+        "gradle": {
+            "fileExistsCondition": ["/", "build.gradle"],
+            "fallbackKey": "maven",
+            "install": "gradle assemble",
+            "script": "gradle check"
+        },
+        "maven": {
+            "fileExistsCondition": ["/", "pom.xml"],
+            "fallbackKey": "ant",
+            "install": "mvn install -DskipTests=true",
+            "script": "mvn test",
+        },
+        "ant": {
+            "fileExistsCondition": ["/", "build.xml"],
+            "script": "ant test",
+        }
+    },
+    "ruby": {
+        "defaultKey": "rake",
+        "rake": {
+            "fileExistsCondition": ["/", "build.gradle"],
+            "env": "export BUNDLE_GEMFILE=$PWD/Gemfile",
+            "install": "bundle install --jobs=3 --retry=3 --deployment",
+            "script": "bundle exec rake"
+        }
+    }
+}
+```
+
+The `groovy` and `ruby` language keys are independent of each other.  It depends on the `language: groovy` or `language: ruby` setting in the `.travis.yml`.
+
+[1]: http://docs.travis-ci.com/user/build-configuration/#Build-Lifecycle
