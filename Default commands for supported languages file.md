@@ -9,7 +9,7 @@ This is the general description of the supported language format listing default
         "somekey": {
             "fileExistsCondition": ["/root/path", "somefile"],
             "fallbackKey": "some other key",
-            "env": "export somevar=value"
+            "env": "export somevar=value",
             "before_install": "some command",
             "install": "some command",
             "before_script": "some command",
