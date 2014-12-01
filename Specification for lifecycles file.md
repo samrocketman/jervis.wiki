@@ -56,6 +56,15 @@ else {
 }
 ```
 
+Get the git repository root path.
+
+```
+def process = "git rev-parse --show-toplevel".execute()
+def git_root = process.text.trim()
+process = null
+println "Git root is: ${git_root}"
+```
+
 # A more specific formatted example
 
 Here's an example of our supported language key when we're supporting just the `groovy` language.  This example is based on the ["Building a Groovy Project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/groovy/).  In the groovy project docs it first tries gradle, then falls back to maven, and finally falls back to ant.  The following represents that.
