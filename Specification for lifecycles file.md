@@ -65,6 +65,28 @@ process = null
 println "Git root is: ${git_root}"
 ```
 
+Combining the previous two examples.
+
+```groovy
+def process = "git rev-parse --show-toplevel".execute()
+def git_root = process.text.trim()
+process = null
+def x="readFile(/src/main/firstjob.dsl)"
+test = []
+if (x[0..8] == 'readFile(') {
+    //should print "/path/to/file.sh"
+    File y = new File("${git_root}${x[9..-2]}")
+    y.eachLine {
+        test << it
+    }
+}
+else {
+    println "Handle the string as a script on a single line."
+}
+println test.class
+//should be class java.util.ArrayList
+```
+
 # A more specific formatted example
 
 Here's an example of our supported language key when we're supporting just the `groovy` language.  This example is based on the ["Building a Groovy Project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/groovy/).  In the groovy project docs it first tries gradle, then falls back to maven, and finally falls back to ant.  The following represents that.
