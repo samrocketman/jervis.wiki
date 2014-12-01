@@ -58,7 +58,7 @@ else {
 
 Get the git repository root path.
 
-```
+```groovy
 def process = "git rev-parse --show-toplevel".execute()
 def git_root = process.text.trim()
 process = null
