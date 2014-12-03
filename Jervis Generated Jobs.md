@@ -22,6 +22,7 @@ This job gets automatically generated initially.  This job can be deleted after 
 | github | Core |
 | job-dsl | Core |
 | view-job-filters | Core |
+| clamav | Recommended |
 | docker-plugin | Recommended |
 | dropdown-viewstabbar-plugin | Recommended |
 | embeddable-build-status | Recommended |
@@ -35,6 +36,7 @@ Required plugins:
 
 Recommended plugins:
 
+* `Plugin:clamav` - scan artifacts for viruses using clam antivirus.
 * `Plugin:docker-plugin` - Spin up build slaves for docker! This plugin additionally installs `Plugin:durable-task`.
 * `Plugin:dropdown-viewstabbar-plugin` - when there's a large number of jobs then there will be a large number of views.  This plugin allows the views to be a dropdown list box instead of view tabs.  This allows for a more user friendly list for orgs with a large amount of projects.
 * `Plugin:embeddable-build-status` - include a sweet build status in user documentation related to a project.
