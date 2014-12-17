@@ -57,18 +57,18 @@ Core plugins
 
 * `project` - text box - the GitHub project.  e.g. `org/repository`
 * `reference` - text box - A branch in the project.  e.g. `master`.
+  * If `reference` is not an empty string then Generate a job for that reference.
+  * If a reference is not passed then generate a job for each branch.
+  * For each branch or `reference`, if `.jervis.yml` exists then use that instead of `.travis.yml`.  Otherwise fallback to `.travis.yml`.
+  * If a [whitelist][specify_branches] is used in the `.travis.yml` then check to see if the reference is in the whitelist.  If it is then generate the job.  Otherwise, skip job generation.
+  * If a [blacklist][specify_branches] is used in the `.travis.yml` then check to see if the reference is in the blacklist.  If it is then skip job generation.  Otherwise, generate the job.
+    * If both a whitelist and a blacklist are used then the blacklist is ignored just like on Travis CI.
 
 ### Job logic
 
 Read the YAML file.
 
-1. Job generation has two parameters: `project`, `reference`.
-  * If `reference` is not an empty string then Generate a job for that reference subject to the following conditions.
-  * If a reference is not passed then generate all of the jobs for all branches subject to the following conditions.
-    * For each branch read the `.travis.yml` for that branch.
-    * If a [whitelist][specify_branches] is used then check to see if the reference is in the whitelist.  If it is then generate the job.  Otherwise, skip to the next step.
-    * If a [blacklist][specify_branches] is used then check to see if the reference is in the blacklist.  If it is then skip to the next step.  Otherwise, generate the job.
-    * If both a whitelist and a blacklist are used then the blacklist is ignored just like on Travis CI.
+1. Instantiate a `remote=GitHub` object to communicate with GH.
 1. For the `reference` or for each branch of the project do the following.
   * If `.jervis.yml` exists then use that instead of `.travis.yml`.  Otherwise fallback to `.travis.yml`.
 
