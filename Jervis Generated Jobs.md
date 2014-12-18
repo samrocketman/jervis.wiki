@@ -69,8 +69,7 @@ Core plugins
 Read the YAML file.
 
 1. Instantiate a `remote=GitHub` object to communicate with GH.
-1. For the `reference` or for each branch of the project do the following.
-  * If `.jervis.yml` exists then use that instead of `.travis.yml`.  Otherwise fallback to `.travis.yml`.
-
+1. Set a `references` array.  If `reference != ""` then `references=[reference]`.  Otherwise read all branches from `remote` and store them in the `references` array.
+1. Loop over each element in the `references` array.
 
 [specify_branches]: http://docs.travis-ci.com/user/build-configuration/#Specify-branches-to-build
