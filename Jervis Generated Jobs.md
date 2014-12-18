@@ -69,7 +69,7 @@ Core plugins
 Read the YAML file.
 
 1. Instantiate a `remote=GitHub` object to communicate with GH.
-1. Set a `references` array.  If `reference != ""` then `def references=[reference]`.  Otherwise, `def references=remote.branches(project).
+1. Set a `references` array.  If `reference != ""` then `def references=[reference]`.  Otherwise, `def references=remote.branches(project)`.
 1. Loop over each element in the `references` array.
 
 [specify_branches]: http://docs.travis-ci.com/user/build-configuration/#Specify-branches-to-build
