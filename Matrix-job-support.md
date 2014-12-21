@@ -91,3 +91,7 @@ For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm
 # Scala
 
 For [Scala projects](http://docs.travis-ci.com/user/languages/scala/), `env`, `scala`, and `jdk` can be given as arrays to construct a build matrix.
+
+# Visual Basic
+
+[Visual Basic projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to have a matrix build currently.
