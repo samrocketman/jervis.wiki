@@ -19,3 +19,7 @@ For C projects, `env` and `compiler` can be given as arrays to construct a build
 # C++
 
 For C++ projects, `env` and `compiler` can be given as arrays to construct a build matrix.
+
+# Clojure
+
+For Clojure projects, `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
