@@ -83,3 +83,7 @@ For [Python projects](http://docs.travis-ci.com/user/languages/python/), `env` a
 # Ruby
 
 For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm`, `gemfile`, and `jdk` can be given as arrays to construct a build matrix.
+
+# Rust
+
+[Rust projects](http://docs.travis-ci.com/user/languages/rust/) do not appear to have a matrix build currently.
