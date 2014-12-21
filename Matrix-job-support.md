@@ -75,3 +75,7 @@ For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and `
 # PHP
 
 For [PHP projects](http://docs.travis-ci.com/user/languages/php/), `env` and `php` can be given as arrays to construct a build matrix.
+
+# Python
+
+For [Python projects](http://docs.travis-ci.com/user/languages/python/), `env` and `python` can be given as arrays to construct a build matrix.
