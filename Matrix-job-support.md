@@ -2,7 +2,7 @@ This document is to break down what matrix job support there is so that a common
 
 # Android
 
-For Android projects, `env` and `jdk` can be given as arrays to construct a build matrix.
+For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env` and `jdk` can be given as arrays to construct a build matrix.
 
 # C
 
@@ -14,12 +14,12 @@ compiler:
   - gcc
 ```
 
-For C projects, `env` and `compiler` can be given as arrays to construct a build matrix.
+For [C projects](http://docs.travis-ci.com/user/languages/c/), `env` and `compiler` can be given as arrays to construct a build matrix.
 
 # C++
 
-For C++ projects, `env` and `compiler` can be given as arrays to construct a build matrix.
+For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), `env` and `compiler` can be given as arrays to construct a build matrix.
 
 # Clojure
 
-For Clojure projects, `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
+For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/), `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
