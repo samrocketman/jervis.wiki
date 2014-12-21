@@ -47,3 +47,7 @@ For [Go projects](http://docs.travis-ci.com/user/languages/go/), `env` and `go` 
 # Groovy
 
 For [Groovy projects](http://docs.travis-ci.com/user/languages/groovy/), `env` and `jdk` can be given as arrays to construct a build matrix.
+
+# Haskell
+
+For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/), `env` and `ghc` can be given as arrays to construct a build matrix.
