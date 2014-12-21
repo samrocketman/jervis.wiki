@@ -35,3 +35,7 @@ For [D projects](http://docs.travis-ci.com/user/languages/d/), env and d can be 
 # Erlang
 
 For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env` and `otp_release` can be given as arrays to construct a build matrix.
+
+# F Sharp (F#)
+
+[F# projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to have a matrix build currently.
