@@ -79,3 +79,7 @@ For [PHP projects](http://docs.travis-ci.com/user/languages/php/), `env` and `ph
 # Python
 
 For [Python projects](http://docs.travis-ci.com/user/languages/python/), `env` and `python` can be given as arrays to construct a build matrix.
+
+# Ruby
+
+For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm`, `gemfile`, and `jdk` can be given as arrays to construct a build matrix.
