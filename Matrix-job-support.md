@@ -71,3 +71,7 @@ For [Objective-C projects](http://docs.travis-ci.com/user/languages/objective-c/
 # Perl
 
 For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and `perl` can be given as arrays to construct a build matrix.
+
+# PHP
+
+For [PHP projects](http://docs.travis-ci.com/user/languages/php/), `env` and `php` can be given as arrays to construct a build matrix.
