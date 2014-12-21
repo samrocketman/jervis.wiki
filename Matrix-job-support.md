@@ -4,6 +4,16 @@ This document is to break down what matrix job support there is within Travis CI
 
 For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env` and `jdk` can be given as arrays to construct a build matrix.
 
+### jdk
+
+[Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
+
+```
+jdk:
+  - openjdk7
+  - openjdk6
+```
+
 # C
 
 For [C projects](http://docs.travis-ci.com/user/languages/c/), `env` and `compiler` can be given as arrays to construct a build matrix.
@@ -36,6 +46,16 @@ compiler:
 
 For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/), `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
 
+### jdk
+
+[Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
+
+```
+jdk:
+  - openjdk7
+  - openjdk6
+```
+
 # C Sharp (C#)
 
 [C# projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to have a matrix build currently.
@@ -60,6 +80,16 @@ For [Go projects](http://docs.travis-ci.com/user/languages/go/), `env` and `go` 
 
 For [Groovy projects](http://docs.travis-ci.com/user/languages/groovy/), `env` and `jdk` can be given as arrays to construct a build matrix.
 
+### jdk
+
+[Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
+
+```
+jdk:
+  - openjdk7
+  - openjdk6
+```
+
 # Haskell
 
 For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/), `env` and `ghc` can be given as arrays to construct a build matrix.
@@ -67,6 +97,16 @@ For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/), `env`
 # Java
 
 For [Java projects](http://docs.travis-ci.com/user/languages/java/), `env` and `jdk` can be given as arrays to construct a build matrix.
+
+### jdk
+
+[Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
+
+```
+jdk:
+  - openjdk7
+  - openjdk6
+```
 
 # JavaScript (with Node.js)
 
@@ -96,6 +136,16 @@ For [Python projects](http://docs.travis-ci.com/user/languages/python/), `env` a
 
 For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm`, `gemfile`, and `jdk` can be given as arrays to construct a build matrix.
 
+### jdk
+
+[Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
+
+```
+jdk:
+  - openjdk7
+  - openjdk6
+```
+
 # Rust
 
 [Rust projects](http://docs.travis-ci.com/user/languages/rust/) do not appear to have a matrix build currently.
@@ -103,6 +153,16 @@ For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm
 # Scala
 
 For [Scala projects](http://docs.travis-ci.com/user/languages/scala/), `env`, `scala`, and `jdk` can be given as arrays to construct a build matrix.
+
+### jdk
+
+[Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
+
+```
+jdk:
+  - openjdk7
+  - openjdk6
+```
 
 # Visual Basic
 
