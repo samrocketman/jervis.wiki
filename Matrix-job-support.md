@@ -39,3 +39,7 @@ For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env` a
 # F Sharp (F#)
 
 [F# projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to have a matrix build currently.
+
+# Go
+
+For [Go projects](http://docs.travis-ci.com/user/languages/go/), `env` and `go` can be given as arrays to construct a build matrix.
