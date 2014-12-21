@@ -1,5 +1,7 @@
 This document is to break down what matrix job support there is within Travis CI so that a common convention or algorithm can be derived.  This would allow an extensible format to be created for matrix job support similar to the lifecycles file.  The format/convention will likely be included in the lifecycles file.
 
+* [Android](#android)
+
 # Android
 
 For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env` and `jdk` can be given as arrays to construct a build matrix.
