@@ -15,3 +15,7 @@ compiler:
 ```
 
 For C projects, `env` and `compiler` can be given as arrays to construct a build matrix.
+
+# C++
+
+For C++ projects, `env` and `compiler` can be given as arrays to construct a build matrix.
