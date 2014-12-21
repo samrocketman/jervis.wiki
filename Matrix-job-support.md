@@ -4,6 +4,29 @@ This document is to break down what matrix job support there is within Travis CI
 
 For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env` and `jdk` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 ### jdk
 
 [Testing with multiple JDKs](http://docs.travis-ci.com/user/languages/java/#Testing-Against-Multiple-JDKs).  To test against OpenJDK 7 and OpenJDK 6:
@@ -17,6 +40,29 @@ jdk:
 # C
 
 For [C projects](http://docs.travis-ci.com/user/languages/c/), `env` and `compiler` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 ### compiler
 
@@ -32,6 +78,29 @@ compiler:
 
 For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), `env` and `compiler` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 ### compiler
 
 Testing against two compilers will create (at least) 2 rows in your build matrix. e.g.
@@ -45,6 +114,29 @@ compiler:
 # Clojure
 
 For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/), `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 ### jdk
 
@@ -62,11 +154,57 @@ jdk:
 
 # D
 
-For [D projects](http://docs.travis-ci.com/user/languages/d/), env and d can be given as arrays to construct a build matrix.
+For [D projects](http://docs.travis-ci.com/user/languages/d/), `env` and `d` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 # Erlang
 
 For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env` and `otp_release` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 # F Sharp (F#)
 
@@ -76,9 +214,55 @@ For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env` a
 
 For [Go projects](http://docs.travis-ci.com/user/languages/go/), `env` and `go` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 # Groovy
 
 For [Groovy projects](http://docs.travis-ci.com/user/languages/groovy/), `env` and `jdk` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 ### jdk
 
@@ -94,9 +278,55 @@ jdk:
 
 For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/), `env` and `ghc` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 # Java
 
 For [Java projects](http://docs.travis-ci.com/user/languages/java/), `env` and `jdk` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 ### jdk
 
@@ -112,29 +342,190 @@ jdk:
 
 For [JavaScript/Node.js projects](http://docs.travis-ci.com/user/languages/javascript-with-nodejs/), `env` and `node_js` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 # Julia
 
 For [Julia projects](http://docs.travis-ci.com/user/languages/julia/), `env` and `julia` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 # Objective-C
 
 For [Objective-C projects](http://docs.travis-ci.com/user/languages/objective-c/), `env`, `rvm`, `gemfile`, `xcode_sdk`, and `xcode_scheme` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 # Perl
 
 For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and `perl` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 # PHP
 
 For [PHP projects](http://docs.travis-ci.com/user/languages/php/), `env` and `php` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 # Python
 
 For [Python projects](http://docs.travis-ci.com/user/languages/python/), `env` and `python` can be given as arrays to construct a build matrix.
 
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
 # Ruby
 
 For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm`, `gemfile`, and `jdk` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 ### jdk
 
@@ -153,6 +544,29 @@ jdk:
 # Scala
 
 For [Scala projects](http://docs.travis-ci.com/user/languages/scala/), `env`, `scala`, and `jdk` can be given as arrays to construct a build matrix.
+
+### env
+
+[Matrix Variables](http://docs.travis-ci.com/user/environment-variables/#Matrix-Variables) create one axis of matrix per field in the array.
+
+```
+env:
+  - FOO=foo BAR=bar
+  - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo` and `BAR=bar` set.  The second run will have `FOO=bar` and `BAR=foo`.  Global and matrix values can be defined.  Global variables are set for all matrix runs.
+
+```
+env:
+  global:
+    - FOOBAR=foobar
+  matrix:
+    - FOO=foo BAR=bar
+    - FOO=bar BAR=foo
+```
+
+Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
 ### jdk
 
