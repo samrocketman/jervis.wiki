@@ -482,6 +482,22 @@ env:
 
 Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
+### rvm
+
+[RVM](https://rvm.io/) is what supports multiple versions of Ruby in Jervis.
+
+```yaml
+language: ruby
+rvm:
+  - 1.9.3
+  - jruby-18mode # JRuby in 1.8 mode
+  - jruby-19mode # JRuby in 1.9 mode
+  - rbx-2.1.1
+  - 1.8.7
+```
+
+Will execute at least five matrix builds.  One for each version of ruby [known to RVM](https://rvm.io/rubies/list).  If a version of ruby is not installed then it will be installed automatically.
+
 # Perl
 
 For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and `perl` can be given as arrays to construct a build matrix.
@@ -589,6 +605,22 @@ env:
 ```
 
 Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
+
+### rvm
+
+[RVM](https://rvm.io/) is what supports multiple versions of Ruby in Jervis.
+
+```yaml
+language: ruby
+rvm:
+  - 1.9.3
+  - jruby-18mode # JRuby in 1.8 mode
+  - jruby-19mode # JRuby in 1.9 mode
+  - rbx-2.1.1
+  - 1.8.7
+```
+
+Will execute at least five matrix builds.  One for each version of ruby [known to RVM](https://rvm.io/rubies/list).  If a version of ruby is not installed then it will be installed automatically.
 
 ### jdk
 
