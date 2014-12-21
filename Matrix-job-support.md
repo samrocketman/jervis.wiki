@@ -43,3 +43,7 @@ For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env` a
 # Go
 
 For [Go projects](http://docs.travis-ci.com/user/languages/go/), `env` and `go` can be given as arrays to construct a build matrix.
+
+# Groovy
+
+For [Groovy projects](http://docs.travis-ci.com/user/languages/groovy/), `env` and `jdk` can be given as arrays to construct a build matrix.
