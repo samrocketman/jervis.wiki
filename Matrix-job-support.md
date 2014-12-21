@@ -55,3 +55,7 @@ For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/), `env`
 # Java
 
 For [Java projects](http://docs.travis-ci.com/user/languages/java/), `env` and `jdk` can be given as arrays to construct a build matrix.
+
+# JavaScript (with Node.js)
+
+For [JavaScript/Node.js projects](http://docs.travis-ci.com/user/languages/javascript-with-nodejs/), `env` and `node_js` can be given as arrays to construct a build matrix.
