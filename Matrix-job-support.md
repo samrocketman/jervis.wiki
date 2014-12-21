@@ -24,6 +24,10 @@ For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), `env` and `co
 
 For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/), `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
 
+# C Sharp (C#)
+
+[C# projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to have a matrix build currently.
+
 # D
 
 For [D projects](http://docs.travis-ci.com/user/languages/d/), env and d can be given as arrays to construct a build matrix.
