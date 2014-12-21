@@ -6,6 +6,10 @@ For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env`
 
 # C
 
+For [C projects](http://docs.travis-ci.com/user/languages/c/), `env` and `compiler` can be given as arrays to construct a build matrix.
+
+### compiler
+
 Testing against two compilers will create (at least) 2 rows in your build matrix. e.g.
 
 ```
@@ -14,11 +18,19 @@ compiler:
   - gcc
 ```
 
-For [C projects](http://docs.travis-ci.com/user/languages/c/), `env` and `compiler` can be given as arrays to construct a build matrix.
-
 # C++
 
 For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), `env` and `compiler` can be given as arrays to construct a build matrix.
+
+### compiler
+
+Testing against two compilers will create (at least) 2 rows in your build matrix. e.g.
+
+```
+compiler:
+  - clang
+  - gcc
+```
 
 # Clojure
 
