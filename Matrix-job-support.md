@@ -87,3 +87,7 @@ For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm
 # Rust
 
 [Rust projects](http://docs.travis-ci.com/user/languages/rust/) do not appear to have a matrix build currently.
+
+# Scala
+
+For [Scala projects](http://docs.travis-ci.com/user/languages/scala/), `env`, `scala`, and `jdk` can be given as arrays to construct a build matrix.
