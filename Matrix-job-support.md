@@ -23,3 +23,7 @@ For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), `env` and `co
 # Clojure
 
 For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/), `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
+
+# D
+
+For [D projects](http://docs.travis-ci.com/user/languages/d/), env and d can be given as arrays to construct a build matrix.
