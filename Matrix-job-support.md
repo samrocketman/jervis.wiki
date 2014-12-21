@@ -59,3 +59,7 @@ For [Java projects](http://docs.travis-ci.com/user/languages/java/), `env` and `
 # JavaScript (with Node.js)
 
 For [JavaScript/Node.js projects](http://docs.travis-ci.com/user/languages/javascript-with-nodejs/), `env` and `node_js` can be given as arrays to construct a build matrix.
+
+# Julia
+
+For [Julia projects](http://docs.travis-ci.com/user/languages/julia/), `env` and `julia` can be given as arrays to construct a build matrix.
