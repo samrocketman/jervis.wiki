@@ -26,7 +26,11 @@ This document is to break down what matrix job support there is within Travis CI
 
 # Matrix exclusion
 
-Matrix exclusion builds a string which excludes certain build combinations from the matrix.  This follows the same conventions as Travis CI in their [build matrix documentation](http://docs.travis-ci.com/user/build-configuration/#The-Build-Matrix).  The following is an example where changing Java versions for MRI ruby doesn't make sense because it is not Java based.  So it should then be excluded.
+Matrix exclusion builds a string which excludes certain build combinations from the matrix.  This follows the same conventions as Travis CI in their [build matrix documentation](http://docs.travis-ci.com/user/build-configuration/#The-Build-Matrix).
+
+### Exclusion
+
+The following is an example where changing Java versions for MRI ruby doesn't make sense because it is not Java based.  So it should then be excluded.
 
 ```yaml
 language: ruby
@@ -62,6 +66,8 @@ matrix:
     - rvm: 2.0.0
       gemfile: Gemfile
 ```
+
+See example for [include and allow failures](https://github.com/sinatra/sinatra/blob/master/.travis.yml).
 
 # Android
 
