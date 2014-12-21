@@ -31,3 +31,7 @@ For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/), `env`
 # D
 
 For [D projects](http://docs.travis-ci.com/user/languages/d/), env and d can be given as arrays to construct a build matrix.
+
+# Erlang
+
+For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env` and `otp_release` can be given as arrays to construct a build matrix.
