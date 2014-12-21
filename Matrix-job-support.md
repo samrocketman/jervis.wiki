@@ -67,3 +67,7 @@ For [Julia projects](http://docs.travis-ci.com/user/languages/julia/), `env` and
 # Objective-C
 
 For [Objective-C projects](http://docs.travis-ci.com/user/languages/objective-c/), `env`, `rvm`, `gemfile`, `xcode_sdk`, and `xcode_scheme` can be given as arrays to construct a build matrix.
+
+# Perl
+
+For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and `perl` can be given as arrays to construct a build matrix.
