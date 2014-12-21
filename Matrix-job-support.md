@@ -1,5 +1,6 @@
 This document is to break down what matrix job support there is within Travis CI so that a common convention or algorithm can be derived.  This would allow an extensible format to be created for matrix job support similar to the lifecycles file.  The format/convention will likely be included in the lifecycles file.
 
+* [Matrix Exclusion](#matrix-exclusion) (applies to all languages)
 * [Android](#android)
 * [C](#c)
 * [C++](#c-1)
@@ -22,6 +23,45 @@ This document is to break down what matrix job support there is within Travis CI
 * [Rust](#rust)
 * [Scala](#scala)
 * [Visual Basic](#visual-basic)
+
+# Matrix exclusion
+
+Matrix exclusion builds a string which excludes certain build combinations from the matrix.  This follows the same conventions as Travis CI in their [build matrix documentation](http://docs.travis-ci.com/user/build-configuration/#The-Build-Matrix).  The following is an example where changing Java versions for MRI ruby doesn't make sense because it is not Java based.  So it should then be excluded.
+
+```yaml
+language: ruby
+rvm:
+  - 1.9.2
+  - jruby-18mode
+  - jruby-19mode
+  - jruby-head
+jdk:
+  - openjdk6
+  - openjdk7
+  - oraclejdk7
+gemfile:
+  - Gemfile
+  - gemfiles/rails4.gemfile
+  - gemfiles/rails31.gemfile
+  - gemfiles/rails32.gemfile
+matrix:
+  exclude:
+    - rvm: 1.9.2
+      jdk: openjdk6
+    - rvm: 1.9.2
+      jdk: openjdk7
+    - rvm: 1.9.2
+      jdk: oraclejdk7
+```
+
+The shorthand exclusion also works.  The following is an example of excluding all matrix indices which have `rvm: 2.0.0` and `gemfile: Gemfile` no matter what other variables exist.
+
+```yaml
+matrix:
+  exclude:
+    - rvm: 2.0.0
+      gemfile: Gemfile
+```
 
 # Android
 
