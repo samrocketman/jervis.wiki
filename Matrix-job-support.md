@@ -1,6 +1,27 @@
 This document is to break down what matrix job support there is within Travis CI so that a common convention or algorithm can be derived.  This would allow an extensible format to be created for matrix job support similar to the lifecycles file.  The format/convention will likely be included in the lifecycles file.
 
 * [Android](#android)
+* [C](#c)
+* [C++](#c-1)
+* [Clojure](#clojure)
+* [C#](#c-sharp-c)
+* [D](#d)
+* [Erlang](#erlang)
+* [F#](#f-sharp-f)
+* [Go](#go)
+* [Groovy](#groovy)
+* [Haskell](#haskell)
+* [Java](#java)
+* [JavaScript (with Node.js)](#javascript-with-nodejs)
+* [Julia](#julia)
+* [Objective-C](#objective-c)
+* [Perl](#perl)
+* [PHP](#php)
+* [Python](#python)
+* [Ruby](#ruby)
+* [Rust](#rust)
+* [Scala](#scala)
+* [Visual Basic](#visual-basic)
 
 # Android
 
