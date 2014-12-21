@@ -498,6 +498,21 @@ rvm:
 
 Will execute at least five matrix builds.  One for each version of ruby [known to RVM](https://rvm.io/rubies/list).  If a version of ruby is not installed then it will be installed automatically.
 
+### gemfile
+
+Ruby can be built against multiple Gemfiles.  It is useful to do this to test multiple versions of dependencies for your project (for example multiple rails versions).
+
+```yaml
+language: ruby
+gemfile:
+  - Gemfile
+  - gemfiles/rails4.gemfile
+  - gemfiles/rails31.gemfile
+  - gemfiles/rails32.gemfile
+```
+
+Will execute at least four matrix builds.
+
 # Perl
 
 For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and `perl` can be given as arrays to construct a build matrix.
@@ -621,6 +636,21 @@ rvm:
 ```
 
 Will execute at least five matrix builds.  One for each version of ruby [known to RVM](https://rvm.io/rubies/list).  If a version of ruby is not installed then it will be installed automatically.
+
+### gemfile
+
+Ruby can be built against multiple Gemfiles.  It is useful to do this to test multiple versions of dependencies for your project (for example multiple rails versions).
+
+```yaml
+language: ruby
+gemfile:
+  - Gemfile
+  - gemfiles/rails4.gemfile
+  - gemfiles/rails31.gemfile
+  - gemfiles/rails32.gemfile
+```
+
+Will execute at least four matrix builds.
 
 ### jdk
 
