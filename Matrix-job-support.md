@@ -30,7 +30,7 @@ Matrix exclusion builds a string which excludes certain build combinations from 
 
 ### Exclusion
 
-The following is an example where changing Java versions for MRI ruby doesn't make sense because it is not Java based.  So it should then be excluded.
+The following is an example where changing Java versions for MRI ruby doesn't make sense because it is not Java based.  It should be excluded.
 
 ```yaml
 language: ruby
