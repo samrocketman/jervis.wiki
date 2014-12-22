@@ -67,9 +67,9 @@ matrix:
       gemfile: Gemfile
 ```
 
-See example for [include and allow failures](https://github.com/sinatra/sinatra/blob/master/.travis.yml).
-
 ### Inclusion
+
+See example for [include and allow failures](https://github.com/sinatra/sinatra/blob/master/.travis.yml).
 
 ```yaml
 matrix:
