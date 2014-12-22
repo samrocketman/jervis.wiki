@@ -9,7 +9,7 @@ The supported languages for generating lifecycles is listed in the `lifecycles.j
 
 ### Build matrix
 
-See [Groovy build matrix](Matrix-job-support.md#groovy).
+See [Groovy build matrix](Matrix-job-support#groovy).
 
 # Java
 
