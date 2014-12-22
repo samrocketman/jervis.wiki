@@ -69,6 +69,28 @@ matrix:
 
 See example for [include and allow failures](https://github.com/sinatra/sinatra/blob/master/.travis.yml).
 
+### Inclusion
+
+```yaml
+matrix:
+  exclude:
+    - { rvm: 2.0.0, gemfile: Gemfile }
+  include:
+    - rvm: 2.0.0
+```
+
+Inclusion adds on to the exclusion filter to be combined.  The example above shows an exclude for `rvm: 2.0.0` and `gemfile: Gemfile`.  However, the include states `rvm: 2.0.0`.  This means it will run only `rvm: 2.0.0` matrices except for when `gemfile: Gemfile`.  Put another way it can be thought of as the following groovy filter.
+
+```groovy
+!(rvm == "2.0.0" && gemfile == "Gemfile") && (rvm == "2.0.0")
+```
+
+A thorough explanation and example is provided in [this comment](https://github.com/samrocketman/jervis/issues/7#issuecomment-67784742) and [this comment](https://github.com/samrocketman/jervis/issues/7#issuecomment-67785350) of issue #7.
+
+### Allow failures
+
+[`allow_failures`](http://improveandrepeat.com/2014/01/travis-ci-and-allowed-failures/) has not been implemented in the matrix build plugin.  There is an [open feature request](https://issues.jenkins-ci.org/browse/JENKINS-26188) hoping to address this.
+
 # Android
 
 For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env` and `jdk` can be given as arrays to construct a build matrix.
