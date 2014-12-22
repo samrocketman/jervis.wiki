@@ -11,7 +11,7 @@ Todo... [see issue #9](https://github.com/samrocketman/jervis/issues/9).
 
 ### Build matrix
 
-See [Groovy build matrix](Matrix-job-support#groovy).
+See [Groovy build matrix](Matrix-job-support#groovy).  See also [matrix exclusion](Matrix-job-support#matrix-exclusion).
 
 # Java
 
@@ -19,7 +19,7 @@ Todo... [see issue #11](https://github.com/samrocketman/jervis/issues/11).
 
 ### Build matrix
 
-See [Java build matrix](Matrix-job-support#java).
+See [Java build matrix](Matrix-job-support#java).  See also [matrix exclusion](Matrix-job-support#matrix-exclusion).
 
 # Python
 
@@ -27,7 +27,7 @@ Todo... [see issue #12](https://github.com/samrocketman/jervis/issues/12).
 
 ### Build matrix
 
-See [Python build matrix](Matrix-job-support#python).
+See [Python build matrix](Matrix-job-support#python).  See also [matrix exclusion](Matrix-job-support#matrix-exclusion).
 
 # Ruby
 
@@ -35,4 +35,4 @@ Todo... [see issue #10](https://github.com/samrocketman/jervis/issues/10).
 
 ### Build matrix
 
-See [Ruby build matrix](Matrix-job-support#ruby).
+See [Ruby build matrix](Matrix-job-support#ruby).  See also [matrix exclusion](Matrix-job-support#matrix-exclusion).
