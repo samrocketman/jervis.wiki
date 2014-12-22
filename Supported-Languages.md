@@ -7,12 +7,32 @@ The supported languages for generating lifecycles is listed in the `lifecycles.j
 
 # Groovy
 
+Todo... [see issue #9](https://github.com/samrocketman/jervis/issues/9).
+
 ### Build matrix
 
 See [Groovy build matrix](Matrix-job-support#groovy).
 
 # Java
 
+Todo... [see issue #11](https://github.com/samrocketman/jervis/issues/11).
+
+### Build matrix
+
+See [Java build matrix](Matrix-job-support#java).
+
 # Python
 
+Todo... [see issue #12](https://github.com/samrocketman/jervis/issues/12).
+
+### Build matrix
+
+See [Python build matrix](Matrix-job-support#python).
+
 # Ruby
+
+Todo... [see issue #10](https://github.com/samrocketman/jervis/issues/10).
+
+### Build matrix
+
+See [Ruby build matrix](Matrix-job-support#ruby).
