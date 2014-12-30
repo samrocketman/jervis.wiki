@@ -5,6 +5,7 @@ This is the general description of the supported language format listing default
 ```json
 {
     "language": {
+        "friendlyName": "my friendly name",
         "defaultKey": "somekey",
         "somekey": {
             "fileExistsCondition": ["/root/path", "somefile"],
@@ -28,6 +29,7 @@ This is the general description of the supported language format listing default
 ### Generic format Legend
 
 1. `language` - is the language that the commands are set up for.  e.g. `groovy`, `python`, `ruby`, `java`, etc.  The language is the root key of the object and will be used to look up default commands for all of the different command generation cases.  The following keys fall under the language.  **Validation:** This key is required.
+  1. `friendlyName` - A friendly name which can be used to reference the language.  This is sometimes different than the key used to reference the language.  Provides a user friendly means of printing out the language being used.  e.g. Instead of `cpp` it is `C++`.  **Validation:** This key is required.
   1. `defaultKey` - This is the default key which will be used to look up the default commands to be generated.  **Validation:** This key is required.  The value of this key *must* exist as another key in the same level as this key.  e.g. `"somekey"`.
   1. `somekey` - This key is one or more keys in which will, by convention, be named after the build tool the commands are related to.  e.g. `gradle`, `ant`, `maven`, etc.  The sub-keys are related to the [Travis Build Lifecycle][1].  **Validation:** This key is required if it is referenced by any other keys (i.e. referenced by `defaultKey` or a `fallbackKey`).
     1. `fileExistsCondition` - This contains a list with only two elements.  The first element is a folder path relative to the root of the git repository.  The second element is the name of a file to check for existence.  If `fileExistsCondition` key does not exist then jervis uses the default commands in this parent key.  If `fileExistsCondition` key does exist AND the file exists then jervis uses the default commands in this parent key.  If `fileExistsCondition` key does exist AND the file does not exist then it will use the `fallbackKey` to try to fall back to another key.  If `fileExistsCondition` key does exist AND the file does not exist AND `fallbackKey` does not exist then an exception will be thrown because this will be treated as a means to not continue.  **Validation:** This key is optional.  This key is required if `fallbackKey` exists.  The first character of the first element must always be a `/`.  The length of this list must always be `2`.
