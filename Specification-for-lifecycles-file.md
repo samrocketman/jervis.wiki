@@ -43,7 +43,7 @@ This is the general description of the supported language format listing default
     1. `after_failure` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
     1. `after_script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
 
-### Other notes in the Generic formate
+### Other notes in the Generic format
 
 If `readFile(/somefile)` is used then it should read the file from the filesystem relative to the root of the repository.  That logic would look something like this...
 
