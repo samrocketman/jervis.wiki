@@ -96,6 +96,7 @@ Here's an example of our supported language key when we're supporting just the `
 ```json
 {
     "groovy": {
+        "friendlyName": "Groovy",
         "defaultKey": "gradle",
         "gradle": {
             "fileExistsCondition": ["/", "build.gradle"],
@@ -124,6 +125,7 @@ Now we're going to add another language, `ruby`, to the previous example.  This 
 ```json
 {
     "groovy": {
+        "friendlyName": "Groovy",
         "defaultKey": "gradle",
         "gradle": {
             "fileExistsCondition": ["/", "build.gradle"],
@@ -143,6 +145,7 @@ Now we're going to add another language, `ruby`, to the previous example.  This 
         }
     },
     "ruby": {
+        "friendlyName": "Ruby",
         "defaultKey": "rake",
         "rake": {
             "env": "export BUNDLE_GEMFILE=$PWD/Gemfile",
