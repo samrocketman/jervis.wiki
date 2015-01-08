@@ -155,7 +155,7 @@ export PATH="${JAVA_HOME}/bin:${PATH}"
 java -version
 ```
 
-A more complicated matrix building yaml file based on [issue #7](https://github.com/samrocketman/jervis/issues/7).
+A more complicated matrix building yaml file based on [issue #7](https://github.com/samrocketman/jervis/issues/7).  This should be created by a generator class.
 
 ```yaml
 language: groovy
