@@ -5,26 +5,26 @@ This is a specification for the `toolchains.json` file.
 ```json
 {
     "toolchains": {
-        "language": ["toolchain1","toolchain2"]
+        "language": ["toolchain"]
     },
-    "toolchain1": {
+    "toolchain": {
         "default_ivalue": "tool",
         "tool": [
             "some bash command",
             "another bash command"
-        ]
-    },
-    "toolchain2": {
-        "tool": [
-            "some tool command",
-            "another line in the tool script"
         ],
         "*": "some ${jervis_toolchain_ivalue} command"
     }
 }
 ```
 
-TODO: write validation information
+### Generic format Legend
+
+1. `toolchains` - This key name must remain `toolchains`.  It will consist of languages and their toolchain order. **Validation:** This key is required.
+  1. `language` - This key name will change and be one of the values of the list of supported languages in the [lifecycles file](Specification-for-lifecycles-file).  For each value in the array in this key it must exist as a top level key because it is a toolchain.  **Validation:** The key name will not be checked against anything.  However each value in the array must exist as a top level key because it is a toolchain.
+1. `toolchain` - This key name will change and can be any arbitrary name that describes the toolchain.  **Validation**: Not required however this key must exist if it is listed in a language toolchain.
+  1. `default_ivalue` - This key name must remain `default_ivalue`.  **Validation:** Not required.
+  1. `*` - The `*` is the default key that gets referenced if a tool index value (ivalue) is not used.  **Validation:** Not required.
 
 # A more specific toolchain example
 
