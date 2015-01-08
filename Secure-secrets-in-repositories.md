@@ -40,9 +40,11 @@ This feature will not be released with Jervis `0.1.0`.  However, I'm creating th
 Typically when encypting files it is desireable for the developer to be able to decrypt the files and modify them.  The best way I see around doing this is by using GPG.  The developer can encrypt the file using the Jervis server GPG key as well as include their own plus any developers they want to be able to decrypt that file.  Then in the `.jervis.yml` file will need to explicitly state which files need to be decrypted.  For example:
 
 ```yaml
-secure_files:
-  - path/to/file.sh.gpg
-  - /path/to/afile.sh.gpg
+secure:
+  gpg: 7257E65F
+  files:
+    - path/to/file.sh.gpg
+    - /path/to/afile.sh.gpg
 ```
 
 Files will be decrypted before any other steps are executed.  For example, the following yaml works because the `success.sh` script is first decrypted and then executed.
