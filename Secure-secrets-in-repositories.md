@@ -80,5 +80,5 @@ This feature will not be released with Jervis `0.1.0`.  However, I'm creating th
 
 In addition to collecting build artifacts, perhaps Jervis should collect `.jervis.yml` as well as collect all encrypted `*.gpg` files listed in the `.jervis.yml`.  The reason for this is typically in a large enterprise environment Development, QA, and Staging/Production networks are typically in different security zones unable to talk to each other.  So builds will happen in Development only.  Artifacts from the Development environment will get copied over and deployed in the QA environment.  Eventually those same artifacts will land in the Staging/Production environment.  That means since no clone is happening in QA or Staging/Production then no secure artifacts can be used as part of the deployment.  Collecting the `.jervis.yml` as well as the secure `*.gpg` files listed in `.jervis.yml` would resolve this.
 
-[grovydoc]: http://samrocketman.github.io/jervis/index.html?jervis/tools/securityIO.html
+[groovydoc]: http://samrocketman.github.io/jervis/index.html?jervis/tools/securityIO.html
 [rsa]: http://en.wikipedia.org/wiki/RSA_%28cryptosystem%29
