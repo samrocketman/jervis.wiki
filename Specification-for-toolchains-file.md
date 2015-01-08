@@ -5,13 +5,13 @@ This is a specification for the `toolchains.json` file.
 ```json
 {
     "toolchains": {
-        "language": ["toolchain"]
+        "language key": ["toolchain key"]
     },
-    "toolchain": {
+    "toolchain key": {
         "default_ivalue": "tool",
-        "tool": [
+        "tool key": [
             "some bash command",
-            "another bash command"
+            "readFile(/path/to/script.sh)"
         ],
         "*": "some ${jervis_toolchain_ivalue} command"
     }
@@ -21,10 +21,11 @@ This is a specification for the `toolchains.json` file.
 ### Generic format Legend
 
 1. `toolchains` - This key name must remain `toolchains`.  It will consist of languages and their toolchain order. **Validation:** This key is required.
-  1. `language` - This key name will change and be one of the values of the list of supported languages in the [lifecycles file](Specification-for-lifecycles-file).  For each value in the array in this key it must exist as a top level key because it is a toolchain.  **Validation:** The key name will not be checked against anything.  However each value in the array must exist as a top level key because it is a toolchain.
-1. `toolchain` - This key name will change and can be any arbitrary name that describes the toolchain.  **Validation**: Not required however this key must exist if it is listed in a language toolchain.
-  1. `default_ivalue` - This key name must remain `default_ivalue`.  **Validation:** Not required.
-  1. `*` - The `*` is the default key that gets referenced if a tool index value (ivalue) is not used.  **Validation:** Not required.
+  1. `language key` - This key name will change and be one of the values of the list of supported languages in the [lifecycles file](Specification-for-lifecycles-file).  For each value in the array in this key it must exist as a top level key because it is a toolchain.  **Validation:** The key name will not be checked against anything.  However each value in the array must exist as a top level key because it is a toolchain.
+1. `toolchain key` - This key name will change and can be any arbitrary name that describes the toolchain.  **Validation**: Not required however this key must exist if it is listed in a language toolchain.
+  1. `default_ivalue` - This key name must remain `default_ivalue`.  **Validation:** Not required.  If used then the value must exist as a `tool key` key or the `*` will need to exist.
+  1. `tool key` - A key that contains an array or single string of the script to be executed for this tool key.  The `readFile()` string is supported here.  **Validation:** Not always required.  If `default_ivalue` is set and the `*` key does not exist then this key is required.
+  1. `*` - The `*` is the default key that gets referenced if a tool index value (ivalue) is not used.  **Validation:** Not always required.  If `default_ivalue` is set and the `tool key` does not exist for the `default_ivalue` then this key is required.
 
 # A more specific toolchain example
 
