@@ -35,59 +35,13 @@ This is the general description of the supported language format listing default
     1. `fileExistsCondition` - This contains a list with only two elements.  The first element is a folder path relative to the root of the git repository.  The second element is the name of a file to check for existence.  If `fileExistsCondition` key does not exist then jervis uses the default commands in this parent key.  If `fileExistsCondition` key does exist AND the file exists then jervis uses the default commands in this parent key.  If `fileExistsCondition` key does exist AND the file does not exist then it will use the `fallbackKey` to try to fall back to another key.  If `fileExistsCondition` key does exist AND the file does not exist AND `fallbackKey` does not exist then an exception will be thrown because this will be treated as a means to not continue.  **Validation:** This key is optional.  This key is required if `fallbackKey` exists.  The first character of the first element must always be a `/`.  The length of this list must always be `2`.
     1. `fallbackKey` - Reference a key that the program should fall back to for other defaults.  **Validation:** This key is optional.  If this key exists then the fallback key, `"some other key"`, *must* exist.  `fileExistsCondition` becomes a required key if this key is used.
     1. `env` - Used to set any environment variables which will be included before the `before_install` step is executed.  **Validation:** This key is optional.
-    1. `before_install` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-    1. `install` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-    1. `before_script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-    1. `script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-    1. `after_success` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-    1. `after_failure` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-    1. `after_script` - The contents of this key may either be a string of commands to execute (one line).  If `readFile(/path/file.sh)` is used then it will read the file off of the filesystem.  See below for a better description of `readFile()`.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.  If `readFile(/path/to/file.sh)` is used then the first character inside of the parenthesis *must* be a `/`.
-
-### Other notes in the Generic format
-
-If `readFile(/somefile)` is used then it should read the file from the filesystem relative to the root of the repository.  That logic would look something like this...
-
-```groovy
-x="readFile(/path/to/file.sh)"
-if (x[0..8] == 'readFile(') {
-    //should print "/path/to/file.sh"
-    println "Read the file ${x[9..-2]}"
-}
-else {
-    println "Handle the string as a script on a single line."
-}
-```
-
-Get the git repository root path.
-
-```groovy
-def process = "git rev-parse --show-toplevel".execute()
-def git_root = process.text.trim()
-process = null
-println "Git root is: ${git_root}"
-```
-
-Combining the previous two examples.
-
-```groovy
-def process = "git rev-parse --show-toplevel".execute()
-def git_root = process.text.trim()
-process = null
-def x="readFile(/src/main/firstjob.dsl)"
-test = []
-if (x[0..8] == 'readFile(') {
-    //should print "/path/to/file.sh"
-    File y = new File("${git_root}${x[9..-2]}")
-    y.eachLine {
-        test << it
-    }
-}
-else {
-    println "Handle the string as a script on a single line."
-}
-println test.class
-//should be class java.util.ArrayList
-```
+    1. `before_install` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
+    1. `install` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
+    1. `before_script` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
+    1. `script` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
+    1. `after_success` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
+    1. `after_failure` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
+    1. `after_script` - The contents of this key may either be a string of commands to execute (one line).  The [`readFile()` string](readFile-strings) is supported here.  See description in the [Travis Build Lifecycle][1].  **Validation:** This key is optional.
 
 # A more specific formatted example
 
