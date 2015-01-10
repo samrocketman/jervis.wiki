@@ -77,13 +77,41 @@ This is a specification for the `toolchains.json` file.
     },
     "python": {
         "default_ivalue": "2.7",
-        "2.6": "",
-        "2.7": "",
-        "3.2": "",
-        "3.3": "",
-        "3.4": "",
-        "pypy": "",
-        "pypy3": ""
+        "2.6": [
+            "source ~/virtualenv/python2.6/bin/activate",
+            "python --version",
+            "pip --version"
+        ],
+        "2.7": [
+            "source ~/virtualenv/python2.7/bin/activate",
+            "python --version",
+            "pip --version"
+        ],
+        "3.2": [
+            "source ~/virtualenv/python3.2/bin/activate",
+            "python --version",
+            "pip --version"
+        ],
+        "3.3": [
+            "source ~/virtualenv/python3.3/bin/activate",
+            "python --version",
+            "pip --version"
+        ],
+        "3.4": [
+            "source ~/virtualenv/python3.4/bin/activate",
+            "python --version",
+            "pip --version"
+        ],
+        "pypy": [
+            "source ~/virtualenv/pypy/bin/activate",
+            "python --version",
+            "pip --version"
+        ],
+        "pypy3": [
+            "source ~/virtualenv/pypy3/bin/activate",
+            "python --version",
+            "pip --version"
+        ]
     },
     "rvm": {
         "default_ivalue": "1.9.3",
