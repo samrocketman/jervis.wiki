@@ -9,6 +9,7 @@ This is a specification for the `toolchains.json` file.
     },
     "toolchain key": {
         "default_ivalue": "tool",
+        "secureSupport": true,
         "tool key": [
             "some bash command",
             "readFile(/path/to/script.sh)"
@@ -24,6 +25,7 @@ This is a specification for the `toolchains.json` file.
   1. `language key` - This key name will change and be one of the values of the list of supported languages in the [lifecycles file](Specification-for-lifecycles-file).  For each value in the array in this key it must exist as a top level key because it is a toolchain.  **Validation:** The key name will not be checked against anything.  However each value in the array must exist as a top level key because it is a toolchain.
 1. `toolchain key` - This key name will change and can be any arbitrary name that describes the toolchain.  **Validation**: Not required however this key must exist if it is listed in a `language key` toolchain.
   1. `default_ivalue` - This key name must remain `default_ivalue`.  **Validation:** Not required.  If used then the value must exist as a `tool key` key or the `*` will need to exist.
+  1. `secureSupport` - This key name must remain secureSupport.  **Validation:** Not required.
   1. `tool key` - A key that contains an array or single string of the script to be executed for this `tool key`.  The [`readFile()` string](readFile-strings) is supported here.  **Validation:** Not always required.  If `default_ivalue` is set and the `*` key does not exist then this key is required.
   1. `*` - The `*` is the default key that gets referenced if a tool index value (ivalue) is not used.  **Validation:** Not always required.  If `default_ivalue` is set and the `tool key` does not exist for the `default_ivalue` then this key is required.
 
@@ -48,6 +50,7 @@ This is a specification for the `toolchains.json` file.
         ]
     },
     "env": {
+        "secureSupport": true,
         "*": [
             "export ${jervis_toolchain_ivalue}"
         ]
@@ -131,6 +134,8 @@ This is a specification for the `toolchains.json` file.
 The `toolchains` key expresses which order in which different keys will be written out.  For instance, `"java": ["env","jdk"]` means that in the shell builder script first the `env` toolchain commands will be written out and then the `jdk` toolchain commands will be written out.  The `toolchains` key also determins what is a matrix builder.  If the toolchain in the yaml file only contains a single item then it is not a matrix build.  If the toolchain in the yaml file only contains multiple items then it is a matrix build job.
 
 If `default_ivalue` key exists then the command will automatically be written out as if the user specified that version of the toolchain in their yaml file.  If the `default_ivalue` key does not exist and the user doesn't specify the toolchain in their yaml file then nothing will be written out.
+
+If `secureSupport` key exists and is `true` then it means that this toolchain supports [secure fields](Secure-secrets-in-repositories).
 
 As the user specifies toolchains in their yaml file keys inside of the toolchains.json will be looked up.  If the toolchain key does not exist then jervis will check if the `*` key exists.  If the `*` key exists then it will use that key for generating commands.  If the `*` key does not exist then it will simply not write out anything.
 
