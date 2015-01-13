@@ -32,6 +32,7 @@ Required plugins:
 * `Plugin:cloudbees-folder` - for organizing projects by GitHub organization/user.
 * `Plugin:github` - to integrate with GitHub.  This plugin additionally installs `Plugin:git`, `Plugin:git-client`, and `Plugin:github-api`.
 * `Plugin:job-dsl` - the DSL used to generate all of the jobs.
+* `Plugin:postbuildscript` - provides support for `after_success`, `after_failure`, and `after_script` capabilities in the yaml file.
 * `Plugin:view-job-filters` - for generating filtered views by project.
 
 Recommended plugins:
