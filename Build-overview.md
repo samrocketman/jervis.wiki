@@ -10,4 +10,18 @@ This document is a brief outline of the build overview.
   1. `before_install` - commands that run before the `install` step.  e.g. point rubygems at an internal gem caching proxy such as geminabox or Nexus.
   1. `install` - commands that run to assemble dependencies.
   1. `before_script` - commands that prepare your system for testing.  e.g. populate a database.
-  1. `script` - run unit tests.
+  1. `script` - commands to run unit tests.
+  1. `after_success` or `after_failure` - Execute commands depending on the outcome of the build.  (provided by the Post-Build Script Jenkins Plug-in).
+  1. `after_script` - Always execute these commands after the build.
+
+Here is a sample yaml file with all of the build lifecycles (non-matrix build) executing only a single command at each step.
+
+```yaml
+before_install: some command
+install: some command
+before_script: some command
+script: some command
+after_success: some command
+after_failure: some command
+after_script: some command
+```
