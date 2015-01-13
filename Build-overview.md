@@ -45,3 +45,11 @@ after_script:
   - some command
   - some command
 ```
+
+# Encrypted secrets
+
+To learn more about securing data in your repository for the build process please see [secure secrets in repositories](Secure-secrets-in-repositories).
+
+# Matrix builds
+
+To learn more about matrix builds see [matrix job support](Matrix-job-support).
