@@ -22,6 +22,7 @@ This job gets automatically generated initially.  This job can be deleted after 
 | github | Core |
 | job-dsl | Core |
 | view-job-filters | Core |
+| postbuildscript | Core |
 | clamav | Recommended |
 | docker-plugin | Recommended |
 | dropdown-viewstabbar-plugin | Recommended |
