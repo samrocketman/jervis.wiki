@@ -2,6 +2,8 @@ This document is a brief outline of the build overview.
 
 # Build overview
 
+This documentation outlines the execution order of a build.  This general process happens no matter what language is being built.
+
 *Note: encrypted secrets were decrypted when the job was generated.*
 
 1. Clone the repository and `cd` to it.
