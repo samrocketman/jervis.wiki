@@ -1,5 +1,7 @@
 This document is a brief outline of the build overview.
 
+# Build overview
+
 *Note: encrypted secrets were decrypted when the job was generated.*
 
 1. Clone the repository and `cd` to it.
@@ -14,9 +16,12 @@ This document is a brief outline of the build overview.
   1. `after_success` or `after_failure` - Execute commands depending on the outcome of the build.  (provided by the Post-Build Script Jenkins Plug-in).
   1. `after_script` - Always execute these commands after the build.
 
-Here is a sample yaml file with all of the build lifecycles (non-matrix build) executing only a single command at each step.
+# Sample yaml files
+
+Here is a sample `.jervis.yml` yaml file with all of the build lifecycles (non-matrix build) executing only a single command at each step.
 
 ```yaml
+language: python
 before_install: some command
 install: some command
 before_script: some command
@@ -24,4 +29,19 @@ script: some command
 after_success: some command
 after_failure: some command
 after_script: some command
+```
+
+Here is a sample `.jervis.yml` with some of the build lifecycles (non-matrix build) executing multiple commands.
+
+```yaml
+language: java
+before_install:
+  - some command
+  - some command
+before_script:
+  - some command
+  - some command
+after_script:
+  - some command
+  - some command
 ```
