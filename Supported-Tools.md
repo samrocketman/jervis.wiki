@@ -1,1 +1,3 @@
-This is a placeholder page to describe what tools are supported.  This page will be linked from the Supported Languages wiki page to reference more comprehensive information.
+The source of truth for supported tools comes from the [toolchains file][toolchains].
+
+[toolchains]: https://github.com/samrocketman/jervis/blob/master/src/resources/toolchains.json
