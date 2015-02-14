@@ -26,7 +26,7 @@ When building the job the `project` parameter is the GitHub `namespace/project`.
 
 # Production
 
-Jervis is a library.  If you're going to run it in production you should build it into a Jar and include it in your Jenkins Runtime classpath.  You should also include the snakeyaml library in the Jenkins Runtime classpath because the Jervis library depends on it.  To create the jar do the following.
+Jervis is a library.  If you're going to run it in production you should build it into a Jar and include it in the Jenkins runtime classpath.  You should also include the snakeyaml library in the Jenkins runtime classpath because the Jervis library depends on it.  To create the jar do the following.
 
     ./gradlew build
 
