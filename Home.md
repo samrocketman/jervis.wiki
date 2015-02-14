@@ -6,7 +6,7 @@ There are currently two ways of using and configuring Jervis.
 
 # Development
 
-To use Jervis to develop Jervis create a new freestyle project.
+To use Jervis to develop Jervis create a new freestyle project.  This will be your seed job for development and testing.
 
 Check `This build is parameterized` and create a new text parameter named `project`.  The `project` parameter will by used by [`firstjob.dsl.groovy`][firstjob].
 
@@ -34,8 +34,11 @@ Copy `build/jervis.jar` to your desired location.
 
 #### Use your own DSL scripts and configs
 
-Jervis comes with comprehensive sample seed jobs and configs.
+Jervis comes with comprehensive sample seed jobs and configs.  Since Jervis will be running as a library from the classpath feel free to copy the sample seed jobs and configs into a separate repository and use them.  Let's call this your DSL repository.
 
+* Sample seed jobs located in `jobs/*.dsl.groovy`
+* Sample configs located in `src/main/resources/*.json`
 
+Configure your seed job similar to the Development version except configure it with your DSL repository.
 
 [firstjob]: https://github.com/samrocketman/jervis/blob/master/jobs/firstjob.dsl.groovy
