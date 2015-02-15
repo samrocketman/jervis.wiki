@@ -100,9 +100,14 @@ Now we're going to add another language, `ruby`, to the previous example.  This 
     },
     "ruby": {
         "friendlyName": "Ruby",
-        "defaultKey": "rake",
-        "rake": {
-            "env": "export BUNDLE_GEMFILE=$PWD/Gemfile",
+        "defaultKey": "rake1",
+        "rake1": {
+            "fileExistsCondition": "Gemfile.lock",
+            "fallbackKey": "rake2",
+            "install": "bundle install --jobs=3 --retry=3 --deployment",
+            "script": "bundle exec rake"
+        },
+        "rake2": {
             "install": "bundle install --jobs=3 --retry=3",
             "script": "bundle exec rake"
         }
