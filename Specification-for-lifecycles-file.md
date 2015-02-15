@@ -17,10 +17,11 @@ This is the general description of the supported language format listing default
             "script": "some command",
             "after_success": "some command",
             "after_failure": "some command",
-            "after_script": "some command",
+            "after_script": "some command"
         },
         "some other key": {
-            "fileExistsCondition": ["/root/path", "somefile"],
+            "install": "some command",
+            "script": "some command"
         }
     }
 }
@@ -62,11 +63,10 @@ Here's an example of our supported language key when we're supporting just the `
             "fileExistsCondition": "pom.xml",
             "fallbackKey": "ant",
             "install": "mvn install -DskipTests=true",
-            "script": "mvn test",
+            "script": "mvn test"
         },
         "ant": {
-            "fileExistsCondition": "build.xml",
-            "script": "ant test",
+            "script": "ant test"
         }
     }
 }
@@ -91,11 +91,10 @@ Now we're going to add another language, `ruby`, to the previous example.  This 
             "fileExistsCondition": "pom.xml",
             "fallbackKey": "ant",
             "install": "mvn install -DskipTests=true",
-            "script": "mvn test",
+            "script": "mvn test"
         },
         "ant": {
-            "fileExistsCondition": "build.xml",
-            "script": "ant test",
+            "script": "ant test"
         }
     },
     "ruby": {
