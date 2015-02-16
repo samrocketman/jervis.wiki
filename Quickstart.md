@@ -12,10 +12,10 @@ JENKINS_HOME=./jervis-test java -jar jenkins.war
 Jenkins should now be running on [`http://localhost:8080/`][lo].  Install plugins by going to _Manage Jenkins > Manage Plugins > Available_.  The following plugins need to be installed at a minimum.
 
 1. Job DSL Plugin
-2. Cloudbees Folder Plugin
+2. Cloudbees Folders Plugin
 3. GitHub Plugin
 4. View Job Filters Plugin
-5. Post Build Script Plugin
+5. PostBuildScript Plugin
 
 You'll need to restart the server.  In the terminal type `Ctrl+C` to shut the server down.  Then start the server again.
 
