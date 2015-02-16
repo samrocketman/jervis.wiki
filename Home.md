@@ -2,7 +2,9 @@ Welcome to the jervis wiki!
 
 See the latest published [Jervis API](http://samrocketman.github.io/jervis/) to assist with development.
 
-There are currently two ways of using and configuring Jervis.
+# Quickstart
+
+If you want to see real quick what Jervis is like then check out the [[Quickstart]] guide.
 
 # Development
 
