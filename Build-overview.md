@@ -72,6 +72,19 @@ branches:
 
 If you specify both, `except` will be ignored.  `.jervis.yml` needs to be present on all branches you want to be built.  `.jervis.yml` will be interpreted in the context of that branch so if you specify a whitelist in your master branch it will not propagate to other branches.
 
+### Using regular expressions
+
+You can use regular expressions to whitelist or blacklist branches:
+
+```yaml
+branches:
+  only:
+    - master
+    - /^deploy-.*$/
+```
+
+Any name surrounded with `/` in the list of branches is treated as a regular expression.  The expression will use `Pattern.compile` to compile the regex string into a [Groovy regular expression](http://groovy.codehaus.org/Documenting+Regular+Expressions+in+Groovy).
+
 # Encrypted secrets
 
 To learn more about securing data in your repository for the build process please see [secure secrets in repositories](Secure-secrets-in-repositories).
