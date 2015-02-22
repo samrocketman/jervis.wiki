@@ -48,6 +48,30 @@ after_script:
   - some command
 ```
 
+# Specify branches to build
+
+By default Jervis will generate Jenkins jobs for all branches that have a `.travis.yml` or `.jervis.yml` file.  You can control and limit this behavior by specifying the `branches` key in your `.jervis.yml`.
+
+### Whitelist or blacklist branches
+
+You can either whitelist or blacklist branches that you want to be built:
+
+```yaml
+# blacklist
+branches:
+  except:
+    - legacy
+    - experimental
+
+# whitelist
+branches:
+  only:
+    - master
+    - stable
+```
+
+If you specify both, `except` will be ignored.  `.jervis.yml` needs to be present on all branches you want to be built.  `.jervis.yml` will be interpreted in the context of that branch so if you specify a whitelist in your master branch it will not propagate to other branches.
+
 # Encrypted secrets
 
 To learn more about securing data in your repository for the build process please see [secure secrets in repositories](Secure-secrets-in-repositories).
