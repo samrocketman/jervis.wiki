@@ -1,6 +1,6 @@
 This document is a brief outline of the Jervis build overview.  Travis CI also outlines a [build overview](http://docs.travis-ci.com/user/build-configuration/).
 
-# Build overview
+# Build lifecycle
 
 This documentation outlines the execution order of a build.  This general process happens no matter what language is being built.
 
@@ -18,9 +18,9 @@ This documentation outlines the execution order of a build.  This general proces
   1. `after_success` or `after_failure` - Execute commands depending on the outcome of the build.  (provided by the Post-Build Script Jenkins Plug-in).
   1. `after_script` - Always execute these commands after the build.
 
-# Sample yaml files
+# Define custom build lifecycle commands
 
-Here is a sample `.jervis.yml` yaml file with all of the build lifecycles (non-matrix build) executing only a single command at each step.
+Here is a sample `.jervis.yml` yaml file with all of the build lifecycles (non-matrix build) executing only a single command at each step.  If you define the lifecycles in your `.jervis.yml` file then you will override the default set by the [[Supported Languages]].
 
 ```yaml
 language: python
