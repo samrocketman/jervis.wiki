@@ -83,7 +83,7 @@ branches:
     - /^deploy-.*$/
 ```
 
-Any name surrounded with `/` in the list of branches is treated as a regular expression.  The expression will use `Pattern.compile` to compile the regex string into a [Groovy regular expression](http://groovy.codehaus.org/Documenting+Regular+Expressions+in+Groovy).
+Any name surrounded with `/` in the list of branches is treated as a regular expression.  The expression will use [`Pattern.compile`](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html#compile%28java.lang.String%29) to compile the regex string into a [Groovy regular expression](http://groovy.codehaus.org/Documenting+Regular+Expressions+in+Groovy).
 
 # Encrypted secrets
 
