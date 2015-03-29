@@ -36,6 +36,7 @@ Once you have the plugins installed you need to create a new project.  This proj
   * Advanced
     * Context to use for relative job names - `Seed Job`
     * Additional classpath - set it to multiline with the following:
+
       ```
       src/main/groovy
       lib/*.jar
