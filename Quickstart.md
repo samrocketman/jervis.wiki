@@ -27,7 +27,7 @@ Once you have the plugins installed you need to create a new project.  This proj
 2. Check `This build is parameterized` and create a new text parameter named `project`.  Set the value to `samrocketman/jervis`.
 3. Set the Source Code Management to `Git` and to clone: `https://github.com/samrocketman/jervis.git`
 4. Add a new `Build` step called `Execute shell` and make the contents `./gradlew libs`.  This will assemble libraries into the workspace which Jervis Job DSL scripts will make use in the classpath.
-4. Add a new `Build` step called `Process Job DSLs`.  Configure the following settings.
+5. Add a new `Build` step called `Process Job DSLs`.  Configure the following settings.
   * Execute scripts on the filesystem.
   * DSL Scripts - `jobs/**/*.groovy`
   * Action for existing jobs and views - `Ignore Changes` should be unchecked.
@@ -40,6 +40,6 @@ Once you have the plugins installed you need to create a new project.  This proj
       src/main/groovy
       lib/*.jar
       ```
-5. Save your new job.
+6. Save your new job.
 
 [lo]: http://localhost:8080/
