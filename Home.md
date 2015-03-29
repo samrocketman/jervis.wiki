@@ -4,27 +4,7 @@ See the latest published [Jervis API](http://samrocketman.github.io/jervis/) to 
 
 # Quickstart
 
-If you want to see real quick what Jervis is like then check out the [[Quickstart]] guide.
-
-# Development
-
-To use Jervis to develop Jervis create a new freestyle project.  This will be your seed job for development and testing.
-
-Check `This build is parameterized` and create a new text parameter named `project`.  The `project` parameter will by used by [`firstjob.dsl.groovy`][firstjob].
-
-Set the Source Code Management to `Git` and clone the Jervis project (or your version of it).
-
-Add a new `Build` step called `Process Job DSLs`.  Configure the following settings.
-
-* DSL Scripts - `jobs/**/*.groovy`
-* Action for existing jobs and views - `Ignore Changes` should be unchecked.
-* Action for removed jobs - `Ignore`
-* Action for removed views - `Ignore`
-* Advanced
-  * Context to use for relative job names - `Seed Job`
-  * Additional classpath - `src/main/groovy`
-
-When building the job the `project` parameter is the GitHub `namespace/project`.  In my case, I set it to `samrocketman/jervis` to generate a job for the Jervis project.
+If you want to see real quick what Jervis is like then check out the [[Quickstart]] guide.  This method is also used for [[Developing Jervis]] to test build scripts.
 
 # Production
 
