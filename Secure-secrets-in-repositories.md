@@ -1,8 +1,8 @@
-# Encryption Keys and secure field support
+# Repository Secrets
 
-Secrets in a repository need to be hidden from unauthorized parties.  This document outlines how Jervis accomplishes that.  See also [Travis CI documentation](http://docs.travis-ci.com/user/encryption-keys/) on the subject.
+Secrets in a repository need to be hidden from unauthorized parties.  This document outlines how Jervis accomplishes that.  See also [Travis CI documentation](http://docs.travis-ci.com/user/encryption-keys/) on the subject.  The security in this project is loosely based on my research in [respository-secrets](https://github.com/samrocketman/repository-secrets/).
 
-Jervis provides secure field support through the `securityIO` class (see [Jervis groovydoc][groovydoc]).  By default Jervis uses asymmetric encryption to secure the fields; specifically [RSA][rsa] public-key encryption.  The option to make the encryption stronger is available.  All decrypted strings are then interpreted normally including [`readFile()` string](readFile-strings) support.  Decryption will occur before any other steps in the build process.
+Jervis provides secure field support through the `securityIO` class (see [Jervis groovydoc][groovydoc]).  By default Jervis uses asymmetric encryption to secure the fields; specifically 2048-bit [RSA][rsa] public-key encryption.  The option to make the encryption stronger is available.  All decrypted strings are then interpreted normally including [`readFile()` string](readFile-strings) support.  Decryption will occur before any other steps in the build process.
 
 **Note: this would generate the secure contents as plain text inside of the Jenkins job so only Jenkins administrators should be able to see the Job configuration.**
 
