@@ -11,11 +11,11 @@ groovydoc documentation.
 
 ## Dependencies
 
-Groovy and Gradle must be installed.  Here are some of my system components.
+Groovy and Gradle must be installed.  Here are some of my system components.  It is recommended to use [gvm][gvm] to have run `groovyConsole` in other versions of groovy.
 
 * KUbuntu 14.04 Linux
 * Gradle 2.2.1 (when using the `gradlew` script)
-* Groovy 1.8.6 (when using `groovyConsole`)
+* Groovy 1.8.6 system groovy (when using `groovyConsole`)
 * OpenJDK Runtime Environment (IcedTea 2.5.4) (7u75-2.5.4-1~trusty1)
 
 Installing prerequisites on KUbuntu.
@@ -50,3 +50,5 @@ Generate a test coverage report.  See the report in `build/reports/cobertura`.
 Test against another version of groovy.
 
     GROOVY_VERSION="2.2.2" ./gradlew check
+
+[gvm]: http://gvmtool.net/
