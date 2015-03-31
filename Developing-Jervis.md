@@ -26,6 +26,7 @@ Installing prerequisites on KUbuntu.
     curl -s get.gvmtool.net > /tmp/gvm-install.sh
     #analyze /tmp/gvm-install.sh to be sure it's not doing anything malicious
     cat /tmp/gvm-install.sh | bash
+    source "${HOME}/.gvm/bin/gvm-init.sh"
     gvm install groovy 1.8.9
     #make groovy 1.8.9 the default
 
