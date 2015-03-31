@@ -27,6 +27,8 @@ after_failure:
   - secure: "<secure string>"
 after_script:
   - secure: "<secure string>"
+secure:
+  rsa_fingerprint: 9ccabef
 ```
 
 ### Secure from unauthorized parties
