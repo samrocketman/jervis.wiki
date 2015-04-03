@@ -26,7 +26,13 @@ Once you have the plugins installed you need to create a new project.  This proj
 1. On the home page, in the menu click _New Item > Freestyle project_.  Call the job `_jervis_generator`.
 2. Check `This build is parameterized` and create a new text parameter named `project`.  Set the value to `samrocketman/jervis`.
 3. Set the Source Code Management to `Git` and to clone: `https://github.com/samrocketman/jervis.git`
-4. Add a new `Build` step called `Execute shell` and make the contents `./gradlew libs`.  This will assemble libraries into the workspace which Jervis Job DSL scripts will make use in the classpath.
+4. Add a new `Build` step called `Execute shell` and make the contents 
+
+   ```
+   ./gradlew libs
+   ```
+
+   This will assemble libraries into the workspace which Jervis Job DSL scripts will make use in the classpath.
 5. Add a new `Build` step called `Process Job DSLs`.  Configure the following settings.
   * Execute scripts on the filesystem.
   * DSL Scripts - `jobs/**/*.groovy`
