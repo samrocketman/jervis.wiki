@@ -24,4 +24,4 @@ Restart Jenkins
 
     ./provision_jenkins.sh restart
 
-[bootstrap]: https://github.com/samrocketman/jervis-bootstrap
+[bootstrap]: https://github.com/samrocketman/jenkins-bootstrap-jervis
