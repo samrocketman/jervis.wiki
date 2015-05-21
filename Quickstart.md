@@ -6,11 +6,11 @@ This is meant for spinning up a Jenkins instance really fast.  This is great for
     cd jervis-bootstrap
     ./jervis_bootstrap.sh
 
-Once that's done running simply visit `https://localhost:8080/` and start working!
+Once that's done running simply visit `https://localhost:8080/` and start working!  Jenkins is provisioned within that git repository and all files related to it, including `JENKINS_HOME`, exist inside of the `jervis-bootstrap` repository.  This makes management and cleanup easy.
 
 # Controlling bootstrapped Jenkins
 
-You can control the bootstrapped Jenkins with a script that was downloaded, `provision_jenkins.sh`.
+You can control the bootstrapped Jenkins with a script that was downloaded during the bootstrap process, `provision_jenkins.sh`.
 
 Stop Jenkins
 
