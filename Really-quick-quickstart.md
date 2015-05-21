@@ -1,14 +1,25 @@
 # Really Quick Quickstart guide
 
-This is meant for spinning up a Jenkins instance really fast.  This is great for demo purposes.
+This is meant for spinning up a Jenkins instance really fast.  This is great for demo purposes, trying out Jervis, and developing quick patches.
 
-```bash
-mkdir ~/jervis_jenkins_test
-cd ~/jervis_jenkins_test
-curl -sLo provision_jenkins.sh 'https://raw.githubusercontent.com/samrocketman/home/master/bin/provision_jenkins.sh'
-chmod 755 provision_jenkins.sh
-./provision_jenkins.sh
-./provision_jenkins.sh install-plugins cloudbees-folder job-dsl view-job-filters postbuildscript clamav docker-plugin dropdown-viewstabbar-plugin embeddable-build-status
-./provision_jenkins.sh restart
-echo 'Visit http://localhost:8080/'
-```
+    git clone https://github.com/samrocketman/jervis-bootstrap.git
+    cd jervis-bootstrap
+    ./jervis_bootstrap.sh
+
+Once that's done running simply visit `https://localhost:8080/` and start working!
+
+# Controlling bootstrapped Jenkins
+
+You can control the bootstrapped Jenkins with a script that was downloaded, `provision_jenkins.sh`.
+
+Stop Jenkins
+
+    ./provision_jenkins.sh stop
+
+Start Jenkins
+
+    ./provision_jenkins.sh start
+
+Restart Jenkins
+
+    ./provision_jenkins.sh restart
