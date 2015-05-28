@@ -29,6 +29,11 @@ Installing prerequisites on KUbuntu.
     source "${HOME}/.gvm/bin/gvm-init.sh"
     gvm install groovy 1.8.9
     #make groovy 1.8.9 the default
+    gvm default groovy 1.8.9
+
+To simplify loading groovy ensure you add the following to your `.bashrc` file.
+
+    source "${HOME}/.gvm/bin/gvm-init.sh"
 
 ## Build
 
