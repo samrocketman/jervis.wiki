@@ -622,6 +622,22 @@ env:
 
 Will execute at least two matrix builds.  The first run will have `FOO=foo`, `BAR=bar`, and `FOOBAR=foobar` set.  The second run will have `FOO=bar`, `BAR=foo`, and `FOOBAR=foobar` set.
 
+### python
+
+[Virtualenv](https://virtualenv.pypa.io/en/latest/) is what supports multiple versions of Python.  By default builds will be run with Python 2.7.  You can specify a version of Python using the `python` key in `.jervis.yml`.
+
+```yaml
+python: "3.2"
+```
+
+To build against multiple versions of Python in a matrix build use a list.
+
+```yaml
+python:
+  - "2.6"
+  - "2.7"
+```
+
 # Ruby
 
 For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`, `rvm`, `gemfile`, and `jdk` can be given as arrays to construct a build matrix.
