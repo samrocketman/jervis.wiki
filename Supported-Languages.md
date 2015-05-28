@@ -21,9 +21,7 @@ install: true
 script: ./build.sh
 ```
 
-By using `true` to override a step it will effectively skip that step by executing `/bin/true`.
-
-Jervis will then detect the following build tools in order.
+By using `true` to override a step it will effectively skip that step by executing `/bin/true`.  Jervis will then detect the following build tools in order.
 
 ### Gradle wrapper
 
@@ -107,9 +105,7 @@ install: true
 script: ./build.sh
 ```
 
-By using `true` to override a step it will effectively skip that step by executing `/bin/true`.
-
-Jervis will then detect the following build tools in order.
+By using `true` to override a step it will effectively skip that step by executing `/bin/true`.  Jervis will then detect the following build tools in order.
 
 ### Gradle wrapper
 
