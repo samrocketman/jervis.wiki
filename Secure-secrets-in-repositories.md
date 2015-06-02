@@ -1,6 +1,6 @@
 # Repository Secrets
 
-**Note: this is currently not implemented in an easy fashion for Job DSL script writers.**
+**Note: this is currently not implemented in `0.1.0` in an easy fashion for Job DSL script writers.  Encryption is implemented but not as a secure property.**
 
 Secrets in a repository need to be hidden from unauthorized parties.  This document outlines how Jervis accomplishes that.  See also [Travis CI documentation](http://docs.travis-ci.com/user/encryption-keys/) on the subject.  The security in this project is loosely based on my research in [respository-secrets](https://github.com/samrocketman/repository-secrets/).
 
