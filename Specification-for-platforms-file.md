@@ -39,5 +39,5 @@ This is the general description of the platform format.  This will be used when 
 
 ### Generic format Legend
 
-1. `supported_platforms` - Is a full index of all platforms supported by a build system.  A platform consists of a name, the operating system, languages supported on that OS, and software build toolchains supported on that OS. **Validation:** this key is required.
-1. `restrictions` - sometimes you don't want just anybody to be able to build on a platform.  Restrictions restrict who is allowed to build on this platform.  **Validation:** this key is required.
+1. `supported_platforms` - Is a full index of all platforms supported by a build system.  A platform consists of a name, the operating system, languages supported on that OS, and software build toolchains supported on that OS. **Validation:** this key is required.  The name of the key can't change.  The value of the key is a HashMap.
+1. `restrictions` - sometimes you don't want just anybody to be able to build on a platform.  Restrictions restrict who is allowed to build on this platform.  **Validation:** this key is required.  The name of the key can't change.  The value of the key is a HashMap.
