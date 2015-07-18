@@ -127,6 +127,7 @@ x.loadPlatforms('/path/to/platform.json')
 x.default_platform = 'docker'
 x.default_os = 'ubuntu1404'
 x.stability = 'stable'
+x.sudo = 'nosudo'
 ```
 
 # Example yaml files and outputs
@@ -138,13 +139,25 @@ A simple ruby YAML file.
 language: ruby
 ```
 
-If a platform is not specified in the YAML then the default platform will be used.  If a user wishes to override the default platform then they will need to do so via the `jenkins` YAML key.
+If a platform is not specified in the YAML then the default platform will be used.  The following Jenkins labels will be output.
+
+```groovy
+stable&&nosudo&&docker&&ubuntu1404&&language:ruby&&gemfile&&env&&rvm&&jdk
+```
+
+If a user wishes to override the default platform then they will need to do so via the `jenkins` YAML key.
 
 ```yaml
-language: ruby
 language: "ruby"
 jenkins:
   unstable: true
+  sudo: true
   platform: "docker"
   os: "centos6x"
+```
+
+The label expression in Jenkins of the YAML overriding settings will look like the following.
+
+```groovy
+unstable&&sudo&&docker&&centos6x&&language:ruby&&gemfile&&env&&rvm&&jdk
 ```
