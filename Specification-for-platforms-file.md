@@ -46,3 +46,5 @@ This is the general description of the platform format.  This will be used when 
       1. `toolchain` - What toolchains are available on this platform and OS?  This key specifies what toolchains are supported.  **Validation:** key is required if `someOS` is present.  The name of the key can't change.  The value of the key is an ArrayList of Strings.
 1. `restrictions` - sometimes you don't want just anybody to be able to build on a platform.  Restrictions restrict who is allowed to build on this platform.  **Validation:** this key is required.  The name of the key can't change.  The value of the key is a HashMap.
   1. `somePlatform` - is the name of the restricted platform.  Restrict who can use this platform.  **Validation:** key is optional.  A key of the same name _must_ exist in `supported_platforms` key.  The name of the key is variable (e.g. `docker`).  The value of the key is a HashMap.
+    1. `only_organizations` - All projects within this list of organizations can make use of this platform.
+    1. `only_projects` - Only specific projects in this list can make use of this platform.
