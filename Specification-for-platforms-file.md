@@ -56,7 +56,7 @@ This is the general description of the platform format.  This will be used when 
     1. `only_organizations` - All projects within this white list of organizations or usernames can make use of this platform.  **Validation:** This key is optional. The value of this key is an ArrayList.
     1. `only_projects` - Only specific projects in this white list can make use of this platform. **Validation:** This key is optional.  The value of this key is an ArrayList.
 
-# A more specific toolchain example
+# A more specific platform example
 
 ```json
 {
