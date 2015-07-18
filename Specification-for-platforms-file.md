@@ -67,7 +67,8 @@ This is the general description of the platform format.  This will be used when 
     "defaults": {
         "platform": "docker",
         "os": "ubuntu1404",
-        "stability": "stable"
+        "stability": "stable",
+        "sudo": "nosudo"
     },
     "supported_platforms": {
         "docker": {
@@ -134,16 +135,16 @@ This is the general description of the platform format.  This will be used when 
 }
 ```
 
-When someone loads a platform for the first time in the Job DSL code.  They should set a default platform, operating system, and agent stability.  The agent stability is a simple concept that just allows stable agents to be for the majority of the build system and unstable agents for toolchain and language experimentation.
+When someone loads a platform for the first time in the Job DSL code.  They could override the default platform, operating system, and agent stability.  The agent stability is a simple concept that just allows stable agents to be for the majority of the build system and unstable agents for toolchain and language experimentation.
 
 ```groovy
 import jervis.lang.lifecycleGenerator
 def x = new lifecycleGenerator()
 x.loadPlatforms('/path/to/platform.json')
-x.default_platform = 'docker'
-x.default_os = 'ubuntu1404'
-x.stability = 'stable'
-x.sudo = 'nosudo'
+x.label_platform = 'docker'
+x.label_os = 'ubuntu1404'
+x.label_stability = 'stable'
+x.label_sudo = 'nosudo'
 ```
 
 # Example yaml files and outputs
