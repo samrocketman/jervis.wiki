@@ -55,6 +55,21 @@ This is the general description of the platform format.  This will be used when 
 {
     "supported_platforms": {
         "docker": {
+            "centos6x": {
+                "language": [
+                    "groovy",
+                    "java",
+                    "python",
+                    "ruby"
+                ],
+                "toolchain": [
+                    "env",
+                    "gemset",
+                    "rvm",
+                    "python",
+                    "jdk"
+                ]
+            },
             "ubuntu1404": {
                 "language": [
                     "groovy",
@@ -72,7 +87,7 @@ This is the general description of the platform format.  This will be used when 
             }
         },
         "metal": {
-            "ubuntu1404": {
+            "centos6x": {
                 "language": [
                     "groovy",
                     "java",
@@ -101,4 +116,35 @@ This is the general description of the platform format.  This will be used when 
         }
     }
 }
+```
+
+When someone loads a platform for the first time in the Job DSL code.  They should set a default platform, operating system, and agent stability.  The agent stability is a simple concept that just allows stable agents to be for the majority of the build system and unstable agents for toolchain and language experimentation.
+
+```groovy
+import jervis.lang.lifecycleGenerator
+def x = new lifecycleGenerator()
+x.loadPlatforms('/path/to/platform.json')
+x.default_platform = 'docker'
+x.default_os = 'ubuntu1404'
+x.default_stability = 'stable'
+```
+
+# Example yaml files and outputs
+
+
+A simple ruby YAML file.
+
+```yaml
+language: ruby
+```
+
+If a platform is not specified in the YAML then the default platform will be used.  If a user wishes to override the default platform then they will need to do so via the `jenkins` YAML key.
+
+```yaml
+language: ruby
+language: "ruby"
+jenkins:
+  unstable: true
+  platform: "docker"
+  os: "centos6x"
 ```
