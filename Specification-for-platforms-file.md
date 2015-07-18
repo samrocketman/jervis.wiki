@@ -4,6 +4,10 @@ This is the general description of the platform format.  This will be used when 
 
 ```json
 {
+    "defaults": {
+        "platform": "somePlatform",
+        "os": "someOS"
+    },
     "supported_platforms": {
         "somePlatform": {
             "someOS": {
