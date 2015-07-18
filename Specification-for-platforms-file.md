@@ -126,7 +126,7 @@ def x = new lifecycleGenerator()
 x.loadPlatforms('/path/to/platform.json')
 x.default_platform = 'docker'
 x.default_os = 'ubuntu1404'
-x.default_stability = 'stable'
+x.stability = 'stable'
 ```
 
 # Example yaml files and outputs
