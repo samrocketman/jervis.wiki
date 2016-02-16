@@ -44,11 +44,45 @@ openssl genrsa -out ./id_rsa 2048
 openssl rsa -in ./id_rsa -pubout -outform pem -out ./id_rsa.pub
 ```
 
-Encrypt a secure property.
+Add the RSA private key to Jenkins.
+
+1. Go to the project folder in Jenkins.
+2. Click on the `Credentials` link in the left hand menu.
+3. Add a new domain and call it `secrets`.
+4. Add a new include filter and set it to `localhost` or some other arbitrary value so that it can't be referenced in jobs.
+5. Save the domain and enter the domain.
+6. Click Add Credentials.
+7. Add SSH Username with private key.  The username doesn't matter so just set it to `secret`.
+8. Enter the private key directly and paste in the RSA private key.
+9. Click on the advanced button and set the `ID` to a unique string.  This is called the Jenkins credentials ID.
+10. For clarity, set the description to be the same as the credentials ID.
+
+Once you've configured your key in Jenkins add the following to your Jervis YAML file.
+
+```yaml
+jenkins:
+  secrets_id: "<Jenkins credentials ID>"
+```
+
+Now that you have the private key installed in Jenkins let's encrypt secure properties using the public key.
 
 ```bash
-echo -n 'plaintext' | openssl rsautl -encrypt -inkey ./id_rsa.pub -pubin | base64 -w0
+echo -n 'secretplaintext' | openssl rsautl -encrypt -inkey ./id_rsa.pub -pubin | base64 -w0
 ```
+
+In the example above, `secretplaintext` is the text one wishes to encrypt.  The result will be cipher text.
+
+Add to your Jervis YAML the cipher text and give the key an environment variable name.  This secure property will then be accessible in build jobs as an environment variable.
+
+```yaml
+jenkins:
+  secrets_id: "<Jenkins credentials ID>"
+  secrets:
+    - key: "ENV_VAR"
+      secret: "<cipher text of secretplaintext>"
+```
+
+Now, when you generate a Jenkins job it will be generated with secure properties added via the Masked Passwords plugin.
 
 [groovydoc]: http://samrocketman.github.io/jervis/index.html?jervis/tools/securityIO.html
 [rsa]: http://en.wikipedia.org/wiki/RSA_%28cryptosystem%29
