@@ -84,5 +84,7 @@ jenkins:
 
 Now, when you generate a Jenkins job it will be generated with secure properties added via the Masked Passwords plugin.
 
+To see an example of this check out the [Jervis Secrets Test repository](https://github.com/samrocketman/jervis-secrets-test).
+
 [groovydoc]: http://samrocketman.github.io/jervis/index.html?jervis/tools/securityIO.html
 [rsa]: http://en.wikipedia.org/wiki/RSA_%28cryptosystem%29
