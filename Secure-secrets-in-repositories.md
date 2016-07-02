@@ -18,7 +18,7 @@ jenkins:
       secret: <rsa encypted string>
 ```
 
-The `secrets_id
+The `secrets_id` is a Jenkins credentials ID which will be explained further in this document.
 
 ### Secure from unauthorized parties
 
@@ -63,6 +63,10 @@ Once you've configured your key in Jenkins add the following to your Jervis YAML
 jenkins:
   secrets_id: "<Jenkins credentials ID>"
 ```
+
+# Encrypt secrets
+
+> This can be easily be done by saving `id_rsa.pub` with the project and using [`generate_secret.sh`](https://github.com/samrocketman/jervis/blob/master/assets/generate_secret.sh)
 
 Now that you have the private key installed in Jenkins let's encrypt secure properties using the public key.
 
