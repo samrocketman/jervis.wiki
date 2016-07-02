@@ -4,6 +4,19 @@ Secrets in a repository need to be hidden from unauthorized parties.  This docum
 
 Jervis provides secure field support through the `securityIO` class (see [Jervis groovydoc][groovydoc]).  By default Jervis uses asymmetric encryption to secure the fields; specifically [RSA][rsa] public-key encryption.  The option to make the encryption stronger is available.  All decrypted strings are then used as environment variables in the build.  This functionality is provided by the [Mask Passwords plugin](https://wiki.jenkins-ci.org/display/JENKINS/Mask+Passwords+Plugin).
 
+# Secure Jenkins from unauthorized parties
+
+Before bothering to secure secrets in a repository, Jenkins should be secured.  In addition to following [Jenkins best practices](https://wiki.jenkins-ci.org/display/JENKINS/Jenkins+Best+Practices), I recommend the following additional precautions.
+
+* The Job DSL runtime runs on the master.  Therefore, only grant the ability to create jobs to very trusted parties because anybody writing Job DSL scripts is basically an admin through scripting.  Because of this, the private key only exists on the Jenkins master when decrypting secure properties.
+* Secure communication with Jenkins by hosting with TLS (i.e. HTTPS).
+* Ensure Jenkins requires a username and password.  Otherwise, it will just be a web-based shell and easily compromised.
+* Enable [CSRF mitigation support](https://wiki.jenkins-ci.org/display/JENKINS/CSRF+Protection) in Jenkins.
+* The master should have `0` executors.  If it has executors then it should be an EXCLUSIVE slave and all jobs on the system must have labels to execute on their appropriate agent.
+* Build jobs should never execute on the master.  If a user gets a hold of the master `${JENKINS_HOME}/secret.key` file then they can effectively compromise all secrets and passwords on the system.
+* Additionally, jobs executing on the master can [disable security by modifying `${JENKINS_HOME}/config.xml`](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security).
+* Encrypt all communication between the master and slave.  Whether you use SSH from master to slave or the new secure JNLP3 support from slave to master.  SSH is tried and true while JNLP3 is still new and hasn't really been tested thoroughly.
+
 # Secure field support
 
 There are a few fields in the `.jervis.yml` YAML file that support security.  Here's example YAML.
@@ -19,16 +32,6 @@ jenkins:
 ```
 
 The `secrets_id` is a Jenkins credentials ID which will be explained further in this document.
-
-### Secure from unauthorized parties
-
-The Job DSL runtime runs on the master.  The private key only exists on the Jenkins master when decrypting properties.  In general, the following practices are advised.
-
-* Secure communication with Jenkins by hosting with TLS (i.e. HTTPS).
-* Ensure Jenkins requires a username and password.  Otherwise, it will just be a web-based shell and easily compromised.
-* The master should have `0` executors.  If it has executors then it should be an EXCLUSIVE slave and all jobs on the system must have labels to execute on their appropriate agent.
-* Build jobs should never execute on the master.  If a user gets a hold of the master `${JENKINS_HOME}/secret.key` file then they can effectively compromise all secrets and passwords on the system.
-* Additionally, jobs executing on the master can [disable security by modifying `${JENKINS_HOME}/config.xml`](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security).
 
 # Encrypted file support
 
