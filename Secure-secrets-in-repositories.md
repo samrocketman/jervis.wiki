@@ -24,6 +24,8 @@ The `secrets_id` is a Jenkins credentials ID which will be explained further in 
 
 The Job DSL runtime runs on the master.  The private key only exists on the Jenkins master when decrypting properties.  In general, the following practices are advised.
 
+* Secure communication with Jenkins by hosting with TLS (i.e. HTTPS).
+* Ensure Jenkins requires a username and password.  Otherwise, it will just be a web-based shell and easily compromised.
 * The master should have `0` executors.  If it has executors then it should be an EXCLUSIVE slave and all jobs on the system must have labels to execute on their appropriate agent.
 * Build jobs should never execute on the master.  If a user gets a hold of the master `${JENKINS_HOME}/secret.key` file then they can effectively compromise all secrets and passwords on the system.
 * Additionally, jobs executing on the master can [disable security by modifying `${JENKINS_HOME}/config.xml`](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security).
