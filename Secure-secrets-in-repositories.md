@@ -4,7 +4,7 @@ Secrets in a repository need to be hidden from unauthorized parties.  This docum
 
 Jervis provides secure field support through the `securityIO` class (see [Jervis groovydoc][groovydoc]).  By default Jervis uses asymmetric encryption to secure the fields; specifically [RSA][rsa] public-key encryption.  The option to make the encryption stronger is available.  All decrypted strings are then used as environment variables in the build.  This functionality is provided by the [Mask Passwords plugin](https://wiki.jenkins-ci.org/display/JENKINS/Mask+Passwords+Plugin).
 
-# Secure Jenkins from unauthorized parties
+### Secure Jenkins from unauthorized parties
 
 Before bothering to secure secrets in a repository, Jenkins should be secured.  In addition to following [Jenkins best practices](https://wiki.jenkins-ci.org/display/JENKINS/Jenkins+Best+Practices), I recommend the following additional precautions.
 
