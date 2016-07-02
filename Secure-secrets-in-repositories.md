@@ -16,6 +16,7 @@ Before bothering to secure secrets in a repository, Jenkins should be secured.  
 * Build jobs should never execute on the master.  If a user gets a hold of the master `${JENKINS_HOME}/secret.key` file then they can effectively compromise all secrets and passwords on the system.
 * Additionally, jobs executing on the master can [disable security by modifying `${JENKINS_HOME}/config.xml`](https://wiki.jenkins-ci.org/display/JENKINS/Disable+security).
 * Encrypt all communication between the master and slave.  Whether you use SSH from master to slave or the new secure JNLP3 support from slave to master.  SSH is tried and true while JNLP3 is still new and hasn't really been tested thoroughly.
+* Track your [`$JENKINS_HOME` configuration with git](https://github.com/github/gitignore/pull/1763) and don't forget to separately backup `$JENKINS_HOME/secret.key`.
 
 # Secure field support
 
