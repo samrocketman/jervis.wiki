@@ -77,7 +77,7 @@ jenkins:
 Now that you have the private key installed in Jenkins let's encrypt secure properties using the public key.
 
 ```bash
-echo -n 'secretplaintext' | openssl rsautl -encrypt -inkey ./id_rsa.pub -pubin | base64 -w0
+echo -n 'plaintext' | openssl rsautl -encrypt -inkey ./id_rsa.pub -pubin | openssl enc -base64 -A
 ```
 
 In the example above, `secretplaintext` is the text one wishes to encrypt.  The result will be cipher text.
