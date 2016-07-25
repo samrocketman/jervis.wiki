@@ -46,7 +46,7 @@ This is the general description of the platform format.  This will be used when 
 ### Generic format Legend
 
 1. `defaults` - Is a key to specify configuration defaults for what platform/OS jobs will use if they don't specify any.  **Validation:** this key is required.  The name of the key can't change.  The value of the key is a Map.
-  1. `platform` - Specifies the default platform jobs will use if they don't specify any.  **Validateion:** this key is required.  The name of the key can't change.  The value of the key is a String.  The value _must_ exist as a key in `supported_platforms`.
+  1. `platform` - Specifies the default platform jobs will use if they don't specify any.  **Validation:** this key is required.  The name of the key can't change.  The value of the key is a String.  The value _must_ exist as a key in `supported_platforms`.
   1. `os` - Specifies the default OS jobs will use if they don't specify any. **Validation:** this key is required.  The name of the key can't change.  The value of the key is a String.  The value _must_ exist as a key inside of the default platform in `supported_platforms`.
   1. `stability` - Specifies the default stability label jobs will use if they don't specify any.  **Validation:** this key is required.  The name of the key can't change.  The value of the key is a String.  The value _must_ be either `stable` or `unstable`.
   1. `sudo` - Specifies the default sudo label jobs will use if they don't specify any.  **Validation:** this key is required.  The name of the key can't change.  The value of the key is a String.  The value _must_ be either `sudo` or `nosudo`.
