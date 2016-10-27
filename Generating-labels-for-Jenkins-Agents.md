@@ -26,5 +26,21 @@ node_js: "0.10"
 will generate the following labels when `generator.getLabels()` is called.
 
 ```
-Labels: stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&node_js
+stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&node_js
+```
+
+# Defining custom additional labels
+
+There may be a case where additional labels need to be identified for a given project on top of all of the other generated labels.  This may be to pin a project to a node which has a custom label set for it.  The following `.jervis.yml` file,
+
+```yaml
+language: ruby
+jenkins:
+  additional_labels: "us-east"
+```
+
+will generate the following labels when `generator.getLabels()` is called.
+
+```
+stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east
 ```
