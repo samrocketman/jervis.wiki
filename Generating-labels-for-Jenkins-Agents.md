@@ -23,7 +23,7 @@ language: ruby
 node_js: "0.10"
 ```
 
-will generate the following labels when `generator.getLabels()` is called.
+will generate the following label expression when `generator.getLabels()` is called.
 
 ```
 stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&node_js
@@ -39,7 +39,7 @@ jenkins:
   additional_labels: "us-east"
 ```
 
-will generate the following labels when `generator.getLabels()` is called.
+will generate the following label expression when `generator.getLabels()` is called.
 
 ```
 stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east
@@ -55,7 +55,7 @@ jenkins:
     - "openstack"
 ```
 
-which generates the following labels.
+which generates the following label expression.
 
 ```
 stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east&&openstack
