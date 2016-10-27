@@ -1,3 +1,3 @@
-Jenkins allows pinning jobs to specific nodes using labels
+Jenkins allows pinning jobs to specific nodes [using labels](https://wiki.jenkins-ci.org/display/JENKINS/Distributed+builds#Distributedbuilds-Nodelabelsforagents).
 
-Labels can be automatically generated using Jervis.  It's simply a matter of using
+Labels are automatically generated using Jervis based on the `.jervis.yml` in the [example Job DSL script](https://github.com/samrocketman/jervis/blob/master/jobs/firstjob_dsl.groovy) by calling `generator.getLabels()`.  This is documented in the [Jervis API documentation](http://sam.gleske.net/jervis-api/0.10/net/gleske/jervis/lang/lifecycleGenerator.html#getLabels()).
