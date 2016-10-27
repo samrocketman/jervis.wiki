@@ -51,12 +51,12 @@ The `.jervis.yml` file can even define a list of additional labels.
 language: ruby
 jenkins:
   additional_labels:
-    - "us-east"
     - "openstack"
+    - "us-east"
 ```
 
 which generates the following label expression.
 
 ```
-stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east&&openstack
+stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&openstack&&us-east
 ```
