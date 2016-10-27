@@ -44,3 +44,19 @@ will generate the following labels when `generator.getLabels()` is called.
 ```
 stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east
 ```
+
+The `.jervis.yml` file can even define a list of additional labels.
+
+```yaml
+language: ruby
+jenkins:
+  additional_labels:
+    - "us-east"
+    - "openstack"
+```
+
+which generates the following labels.
+
+```
+stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east&&openstack
+```
