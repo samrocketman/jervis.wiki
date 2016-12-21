@@ -8,7 +8,7 @@ This documentation outlines the execution order of a build.  This general proces
 
 1. Clone the repository and `cd` to it.
 1. Decrypt encrypted files.
-1. Clean up any private keys used for decryption (i.e. removing gpg private keys from the build agent, etc.).
+1. Clean up any private keys used for decryption (i.e. removing RSA private keys from the master where decryption occurs, etc.).
 1. Matrix building toolchains (i.e. set up the environment for the build like what version of python or ruby, etc).  This is the first time user configured code is executed from the `.jervis.yml`.  Setting up the matrix exclusions happen here as well.
 1. Perform the build lifecycles in the following order.  Any one of the following steps can be overridden by the `.jervis.yml`.
   1. `before_install` - commands that run before the `install` step.  e.g. point rubygems at an internal gem caching proxy such as geminabox or Nexus.
