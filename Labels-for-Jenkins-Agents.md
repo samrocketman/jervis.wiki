@@ -11,7 +11,7 @@ language: ruby
 It will generate the following Jenkins node label expression when `generator.getLabels()` is called.
 
 ```
-stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk
+stable && docker && ubuntu1404 && sudo && language:ruby && gemfile && env && rvm && jdk
 ```
 
 # Labels for additional toolchains
@@ -26,7 +26,7 @@ node_js: "0.10"
 will generate the following label expression when `generator.getLabels()` is called.
 
 ```
-stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&node_js
+stable && docker && ubuntu1404 && sudo && language:ruby && gemfile && env && rvm && jdk && node_js
 ```
 
 # Defining custom additional labels
@@ -42,7 +42,7 @@ jenkins:
 will generate the following label expression when `generator.getLabels()` is called.
 
 ```
-stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&us-east
+stable && docker && ubuntu1404 && sudo && language:ruby && gemfile && env && rvm && jdk && us-east
 ```
 
 The `.jervis.yml` file can even define a list of additional labels.
@@ -58,5 +58,5 @@ jenkins:
 which generates the following label expression.
 
 ```
-stable&&docker&&ubuntu1404&&sudo&&language:ruby&&gemfile&&env&&rvm&&jdk&&openstack&&us-east
+stable && docker && ubuntu1404 && sudo && language:ruby && gemfile && env && rvm && jdk && openstack && us-east
 ```
