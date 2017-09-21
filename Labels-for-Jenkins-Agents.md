@@ -81,6 +81,6 @@ jenkins:
     - "m4_xlarge"
 ```
 
-This allows one to diversify infrastructure with labels not only with different operating systems or platforms; but also diverse hardware, some agents even physical.
+This allows one to diversify infrastructure with labels not only with different operating systems or platforms, but also diverse hardware; some agents even physical.
 
 [1]: https://aws.amazon.com/ec2/instance-types/
