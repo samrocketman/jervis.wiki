@@ -96,5 +96,14 @@ Now, when you generate a Jenkins job it will be generated with secure properties
 
 To see an example of this check out the [Jervis Secrets Test repository](https://github.com/samrocketman/jervis-secrets-test).
 
+### Encrypt private key before uploading to Jenkins
+
+The private key can be encrypted using the AES algorithm with the `ssh-keygen` program.  Here's an example.
+
+    chmod 600 id_rsa
+    ssh-keygen -p -f id_rsa
+
+When you add the credential to Jenkins just be sure to set the password to the credential.
+
 [groovydoc]: http://samrocketman.github.io/jervis/index.html?jervis/tools/securityIO.html
 [rsa]: http://en.wikipedia.org/wiki/RSA_%28cryptosystem%29
