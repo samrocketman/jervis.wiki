@@ -105,5 +105,34 @@ The private key can be encrypted using the AES algorithm with the `ssh-keygen` p
 
 When you add the credential to Jenkins just be sure to set the password to the credential.
 
+# Enforcing stronger RSA keys
+
+As of Jervis 1.0 release, RSA private keys smaller than 2048 is no longer allowed.  If a Job DSL script or pipeline attempts to load a private key smaller than 1024 then the Job DSL script or pipeline script with fail with a `KeyPairDecodeException`.  While 2048 bit keys are the minimum allowed, 3096 bit RSA private keys are recommended.  To migrate to larger RSA keys do the following:
+
+1. Generate a new private key (do not set a password, yet):
+
+   ```
+   ssh-keygen -b 3096 -f id_rsa_3096
+   openssl rsa -in id_rsa_3096 -pubout -outform pem -out id_rsa_3096.pub
+   ```
+
+2. Decrypt your old secrets using the weaker 1024 bit RSA key (let's say it decrypts to `plaintext`).
+
+   ```
+   echo 'ciphertext' | openssl enc -base64 -A -d | openssl rsautl -decrypt -inkey id_rsa_1024
+   ```
+
+3. Encrypt your plain text secret using your new larger private key.
+
+   ```
+   echo -n 'plaintext' | openssl rsautl -encrypt -inkey ./id_rsa_3096.pub -pubin | openssl enc -base64 -A
+   ```
+
+4. Encrypt your private key with AES before uploading it to Jenkins.
+
+   ```
+   ssh-keygen -p -f id_rsa_3096
+   ```
+
 [groovydoc]: http://samrocketman.github.io/jervis/index.html?jervis/tools/securityIO.html
 [rsa]: http://en.wikipedia.org/wiki/RSA_%28cryptosystem%29
