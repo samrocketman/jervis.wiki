@@ -243,23 +243,24 @@ Unfinished support (no/some code and no wiki docs):
 ### Android
 
 For [Android projects](http://docs.travis-ci.com/user/languages/android/),
-[env](#env) and [jdk](#jdk) can be given as arrays to construct a build matrix.
+[`env`](#env) and [`jdk`](#jdk) can be given as arrays to construct a build
+matrix.
 
 ### C
 
-For [C projects](http://docs.travis-ci.com/user/languages/c/), [env](#env) and
-[compiler](#compiler) can be given as arrays to construct a build matrix.
+For [C projects](http://docs.travis-ci.com/user/languages/c/), [`env`](#env) and
+[`compiler`](#compiler) can be given as arrays to construct a build matrix.
 
 ### C++
 
-For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), [env](#env)
-and [compiler](#compiler) can be given as arrays to construct a build matrix.
+For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), [`env`](#env)
+and [`compiler`](#compiler) can be given as arrays to construct a build matrix.
 
 ### Clojure
 
 For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/),
-[env](#env), `lein`, and [jdk](#jdk) can be given as arrays to construct a build
-matrix.
+[`env`](#env), `lein`, and [`jdk`](#jdk) can be given as arrays to construct a
+build matrix.
 
 TODO: document research `lein` matrix support.
 
@@ -270,7 +271,7 @@ have a matrix build currently.
 
 ### D
 
-For [D projects](http://docs.travis-ci.com/user/languages/d/), [env](#env) and
+For [D projects](http://docs.travis-ci.com/user/languages/d/), [`env`](#env) and
 `d` can be given as arrays to construct a build matrix.
 
 TODO: document research `d` matrix support.
@@ -278,7 +279,7 @@ TODO: document research `d` matrix support.
 ### Erlang
 
 For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/),
-[env](#env) and `otp_release` can be given as arrays to construct a build
+[`env`](#env) and `otp_release` can be given as arrays to construct a build
 matrix.
 
 TODO: document research `otp_release` matrix support.
@@ -290,31 +291,33 @@ have a matrix build currently.
 
 ### Go
 
-For [Go projects](http://docs.travis-ci.com/user/languages/go/), [env](#env) and
-`go` can be given as arrays to construct a build matrix.
+For [Go projects](http://docs.travis-ci.com/user/languages/go/), [`env`](#env)
+and `go` can be given as arrays to construct a build matrix.
 
 TODO: document research `go` matrix support.
 
 ### Groovy
 
 For [Groovy projects](http://docs.travis-ci.com/user/languages/groovy/),
-[env](#env) and [jdk](#jdk) can be given as arrays to construct a build matrix.
+[`env`](#env) and [`jdk`](#jdk) can be given as arrays to construct a build
+matrix.
 
 ### Haskell
 
 For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/),
-[env](#env) and `ghc` can be given as arrays to construct a build matrix.
+[`env`](#env) and `ghc` can be given as arrays to construct a build matrix.
 
 TODO: document research `ghc` matrix support.
 
 ### Java
 
-For [Java projects](http://docs.travis-ci.com/user/languages/java/), [env](#env)
-and [jdk](#jdk) can be given as arrays to construct a build matrix.
+For [Java projects](http://docs.travis-ci.com/user/languages/java/),
+[`env`](#env) and [`jdk`](#jdk) can be given as arrays to construct a build
+matrix.
 
 ### JavaScript (with Node.js)
 
-For [JavaScript/Node.js projects][travis-js], [env](#env) and `node_js` can be
+For [JavaScript/Node.js projects][travis-js], [`env`](#env) and `node_js` can be
 given as arrays to construct a build matrix.
 
 TODO: document research `node_js` matrix support.
@@ -322,28 +325,28 @@ TODO: document research `node_js` matrix support.
 ### Julia
 
 For [Julia projects](http://docs.travis-ci.com/user/languages/julia/),
-[env](#env) and `julia` can be given as arrays to construct a build matrix.
+[`env`](#env) and `julia` can be given as arrays to construct a build matrix.
 
 TODO: document research `julia` matrix support.
 
 ### Objective-C
 
-For [Objective-C projects][travis-obj-c], [env](#env), [rvm](#rvm),
-[gemfile](#gemfile), `xcode_sdk`, and `xcode_scheme` can be given as arrays to
+For [Objective-C projects][travis-obj-c], [`env`](#env), [`rvm`](#rvm),
+[`gemfile`](#gemfile), `xcode_sdk`, and `xcode_scheme` can be given as arrays to
 construct a build matrix.
 
 TODO: document research `xcode_sdk` and `xcode_scheme` matrix support.
 
 ### Perl
 
-For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), [env](#env)
-and `perl` can be given as arrays to construct a build matrix.
+For [Perl projects](http://docs.travis-ci.com/user/languages/perl/),
+[`env`](#env) and `perl` can be given as arrays to construct a build matrix.
 
 TODO: document research `perl` matrix support.
 
 ### PHP
 
-For [PHP projects](http://docs.travis-ci.com/user/languages/php/), [env](#env)
+For [PHP projects](http://docs.travis-ci.com/user/languages/php/), [`env`](#env)
 and `php` can be given as arrays to construct a build matrix.
 
 TODO: document research `php` matrix support.
@@ -351,14 +354,14 @@ TODO: document research `php` matrix support.
 ### Python
 
 For [Python projects](http://docs.travis-ci.com/user/languages/python/),
-[env](#env) and [python](#python-1) can be given as arrays to construct a build
-matrix.
+[`env`](#env) and [`python`](#python-1) can be given as arrays to construct a
+build matrix.
 
 ### Ruby
 
 For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/),
-[env](#env), [rvm](#rvm), [gemfile](#gemfile), and [jdk](#jdk) can be given as
-arrays to construct a build matrix.
+[`env`](#env), [`rvm`](#rvm), [`gemfile`](#gemfile), and [`jdk`](#jdk) can be
+given as arrays to construct a build matrix.
 
 ### Rust
 
@@ -368,7 +371,7 @@ have a matrix build currently.
 ### Scala
 
 For [Scala projects](http://docs.travis-ci.com/user/languages/scala/),
-[env](#env), `scala`, and [jdk](#jdk) can be given as arrays to construct a
+[`env`](#env), `scala`, and [`jdk`](#jdk) can be given as arrays to construct a
 build matrix.
 
 TODO: document research `scala` matrix support.
@@ -384,12 +387,12 @@ The following documents matrix support by tool.  In a language, multiple tools
 may be involved with building or testing that technology.  The use of chaining
 tools for a particular language is called a **toolchain**.
 
-- [compiler](#compiler)
-- [env](#env)
-- [gemfile](#gemfile)
-- [jdk](#jdk)
-- [python](#python-1)
-- [rvm](#rvm)
+- [`compiler`](#compiler)
+- [`env`](#env)
+- [`gemfile`](#gemfile)
+- [`jdk`](#jdk)
+- [`python`](#python-1)
+- [`rvm`](#rvm)
 
 ### compiler
 
