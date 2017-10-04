@@ -2,11 +2,6 @@
 
 Welcome to the User Guide.
 
-# Audience
-
-End users who would be using Jervis in [Jenkins pipelines][pipelines] to build
-and deliver their projects using Jenkins.
-
 # Minimal syntax
 
 A minimal requirement is to have a file named `.jervis.yml` or [Travis CI

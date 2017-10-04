@@ -3,7 +3,8 @@ on the audience
 
 # List of guides
 
-- [[User Guide]] - For developers who are using Jervis to build their projects.
+- [[User Guide]] - End users who would be using Jervis in [Jenkins
+  pipelines][pipelines] to build and deliver their projects using Jenkins.
 - [[Admin Guide]] - For Jenkins administrators who wish to roll out a new
   Jenkins instance supporting Jervis.
 - Development Guide - See the latest published [Jervis API][api].
@@ -15,5 +16,6 @@ on the audience
 [api]: http://samrocketman.github.io/jervis-api/
 [global]: https://jenkins.io/doc/book/pipeline/shared-libraries/
 [job]: https://github.com/samrocketman/jervis/tree/master/jobs
+[pipelines]: https://jenkins.io/doc/book/pipeline/
 [res]: https://github.com/samrocketman/jervis/tree/master/resources
 [var]: https://github.com/samrocketman/jervis/tree/master/vars
