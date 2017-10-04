@@ -217,6 +217,9 @@ Fully supported languages (code and wiki docs):
 
 - [Groovy](#groovy)
 - [Java](#java)
+- [Python](#python)
+- [Ruby](#ruby)
+- [Shell](#shell)
 
 Nearly finished support (code but no wiki docs):
 
@@ -225,9 +228,6 @@ Nearly finished support (code but no wiki docs):
 - [Erlang](#erlang)
 - [Go](#go)
 - [JavaScript (with Node.js)](#javascript-with-nodejs)
-- [Python](#python)
-- [Ruby](#ruby)
-- Shell
 
 Unfinished support (no/some code and no wiki docs):
 
@@ -380,6 +380,12 @@ For [Scala projects](http://docs.travis-ci.com/user/languages/scala/),
 build matrix.
 
 > TODO: research `scala` matrix support.
+
+### Shell
+
+Is a basic and empty language type defined to run scripts in the default shell
+of any selected platform and operating system.   [`env`](#env) can be given an
+array to construct a build matrix.
 
 ### Visual Basic
 
