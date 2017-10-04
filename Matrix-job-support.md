@@ -231,134 +231,134 @@ language.
 * [Scala](#scala)
 * [Visual Basic](#visual-basic)
 
-# Android
+### Android
 
 For [Android projects](http://docs.travis-ci.com/user/languages/android/), `env`
 and `jdk` can be given as arrays to construct a build matrix.
 
-# C
+### C
 
 For [C projects](http://docs.travis-ci.com/user/languages/c/), `env` and
 `compiler` can be given as arrays to construct a build matrix.
 
-# C++
+### C++
 
 For [C++ projects](http://docs.travis-ci.com/user/languages/cpp/), `env` and
 `compiler` can be given as arrays to construct a build matrix.
 
-# Clojure
+### Clojure
 
 For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/),
 `env`, `lein`, and `jdk` can be given as arrays to construct a build matrix.
 
 TODO: document research `lein` matrix support.
 
-# C Sharp (C#)
+### C Sharp (C#)
 
 [C# projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to
 have a matrix build currently.
 
-# D
+### D
 
 For [D projects](http://docs.travis-ci.com/user/languages/d/), `env` and `d` can
 be given as arrays to construct a build matrix.
 
 TODO: document research `d` matrix support.
 
-# Erlang
+### Erlang
 
 For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/), `env`
 and `otp_release` can be given as arrays to construct a build matrix.
 
 TODO: document research `otp_release` matrix support.
 
-# F Sharp (F#)
+### F Sharp (F#)
 
 [F# projects](http://docs.travis-ci.com/user/languages/csharp/) do not appear to
 have a matrix build currently.
 
-# Go
+### Go
 
 For [Go projects](http://docs.travis-ci.com/user/languages/go/), `env` and `go`
 can be given as arrays to construct a build matrix.
 
 TODO: document research `go` matrix support.
 
-# Groovy
+### Groovy
 
 For [Groovy projects](http://docs.travis-ci.com/user/languages/groovy/), `env`
 and `jdk` can be given as arrays to construct a build matrix.
 
-# Haskell
+### Haskell
 
 For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/), `env`
 and `ghc` can be given as arrays to construct a build matrix.
 
 TODO: document research `ghc` matrix support.
 
-# Java
+### Java
 
 For [Java projects](http://docs.travis-ci.com/user/languages/java/), `env` and
 `jdk` can be given as arrays to construct a build matrix.
 
-# JavaScript (with Node.js)
+### JavaScript (with Node.js)
 
 For [JavaScript/Node.js projects][travis-js], `env` and `node_js` can be given
 as arrays to construct a build matrix.
 
 TODO: document research `node_js` matrix support.
 
-# Julia
+### Julia
 
 For [Julia projects](http://docs.travis-ci.com/user/languages/julia/), `env` and
 `julia` can be given as arrays to construct a build matrix.
 
 TODO: document research `julia` matrix support.
 
-# Objective-C
+### Objective-C
 
 For [Objective-C projects][travis-obj-c], `env`, `rvm`, `gemfile`, `xcode_sdk`,
 and `xcode_scheme` can be given as arrays to construct a build matrix.
 
 TODO: document research `xcode_sdk` and `xcode_scheme` matrix support.
 
-# Perl
+### Perl
 
 For [Perl projects](http://docs.travis-ci.com/user/languages/perl/), `env` and
 `perl` can be given as arrays to construct a build matrix.
 
 TODO: document research `perl` matrix support.
 
-# PHP
+### PHP
 
 For [PHP projects](http://docs.travis-ci.com/user/languages/php/), `env` and
 `php` can be given as arrays to construct a build matrix.
 
 TODO: document research `php` matrix support.
 
-# Python
+### Python
 
 For [Python projects](http://docs.travis-ci.com/user/languages/python/), `env`
 and `python` can be given as arrays to construct a build matrix.
 
-# Ruby
+### Ruby
 
 For [Ruby projects](http://docs.travis-ci.com/user/languages/ruby/), `env`,
 `rvm`, `gemfile`, and `jdk` can be given as arrays to construct a build matrix.
 
-# Rust
+### Rust
 
 [Rust projects](http://docs.travis-ci.com/user/languages/rust/) do not appear to
 have a matrix build currently.
 
-# Scala
+### Scala
 
 For [Scala projects](http://docs.travis-ci.com/user/languages/scala/), `env`,
 `scala`, and `jdk` can be given as arrays to construct a build matrix.
 
 TODO: document research `scala` matrix support.
 
-# Visual Basic
+### Visual Basic
 
 [Visual Basic projects](http://docs.travis-ci.com/user/languages/csharp/) do not
 appear to have a matrix build currently.
