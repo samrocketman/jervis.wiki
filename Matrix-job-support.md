@@ -266,7 +266,7 @@ For [Clojure projects](http://docs.travis-ci.com/user/languages/clojure/),
 [`env`](#env), `lein`, and [`jdk`](#jdk) can be given as arrays to construct a
 build matrix.
 
-TODO: document research `lein` matrix support.
+> TODO: research `lein` matrix support.
 
 ### C Sharp (C#)
 
@@ -278,7 +278,7 @@ have a matrix build currently.
 For [D projects](http://docs.travis-ci.com/user/languages/d/), [`env`](#env) and
 `d` can be given as arrays to construct a build matrix.
 
-TODO: document research `d` matrix support.
+> TODO: research `d` matrix support.
 
 ### Erlang
 
@@ -286,7 +286,7 @@ For [Erlang projects](http://docs.travis-ci.com/user/languages/erlang/),
 [`env`](#env) and `otp_release` can be given as arrays to construct a build
 matrix.
 
-TODO: document research `otp_release` matrix support.
+> TODO: research `otp_release` matrix support.
 
 ### F Sharp (F#)
 
@@ -298,7 +298,7 @@ have a matrix build currently.
 For [Go projects](http://docs.travis-ci.com/user/languages/go/), [`env`](#env)
 and `go` can be given as arrays to construct a build matrix.
 
-TODO: document research `go` matrix support.
+> TODO: research `go` matrix support.
 
 ### Groovy
 
@@ -311,7 +311,7 @@ matrix.
 For [Haskell projects](http://docs.travis-ci.com/user/languages/haskell/),
 [`env`](#env) and `ghc` can be given as arrays to construct a build matrix.
 
-TODO: document research `ghc` matrix support.
+> TODO: research `ghc` matrix support.
 
 ### Java
 
@@ -324,14 +324,14 @@ matrix.
 For [JavaScript/Node.js projects][travis-js], [`env`](#env) and `node_js` can be
 given as arrays to construct a build matrix.
 
-TODO: document research `node_js` matrix support.
+> TODO: research `node_js` matrix support.
 
 ### Julia
 
 For [Julia projects](http://docs.travis-ci.com/user/languages/julia/),
 [`env`](#env) and `julia` can be given as arrays to construct a build matrix.
 
-TODO: document research `julia` matrix support.
+> TODO: research `julia` matrix support.
 
 ### Objective-C
 
@@ -339,21 +339,21 @@ For [Objective-C projects][travis-obj-c], [`env`](#env), [`rvm`](#rvm),
 [`gemfile`](#gemfile), `xcode_sdk`, and `xcode_scheme` can be given as arrays to
 construct a build matrix.
 
-TODO: document research `xcode_sdk` and `xcode_scheme` matrix support.
+> TODO: research `xcode_sdk` and `xcode_scheme` matrix support.
 
 ### Perl
 
 For [Perl projects](http://docs.travis-ci.com/user/languages/perl/),
 [`env`](#env) and `perl` can be given as arrays to construct a build matrix.
 
-TODO: document research `perl` matrix support.
+> TODO: research `perl` matrix support.
 
 ### PHP
 
 For [PHP projects](http://docs.travis-ci.com/user/languages/php/), [`env`](#env)
 and `php` can be given as arrays to construct a build matrix.
 
-TODO: document research `php` matrix support.
+> TODO: research `php` matrix support.
 
 ### Python
 
@@ -378,7 +378,7 @@ For [Scala projects](http://docs.travis-ci.com/user/languages/scala/),
 [`env`](#env), `scala`, and [`jdk`](#jdk) can be given as arrays to construct a
 build matrix.
 
-TODO: document research `scala` matrix support.
+> TODO: research `scala` matrix support.
 
 ### Visual Basic
 
