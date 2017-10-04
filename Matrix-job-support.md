@@ -160,31 +160,36 @@ matrix:
 
 ### Filter by include
 
-See example for [include and allow failures](https://github.com/sinatra/sinatra/blob/master/.travis.yml).
+Filtering by `include` is a way to whitelist building matrix axes.  Take the
+following example which is meant to be paired with the ruby example at the top
+of the [Filter by exclude](#filter-by-exclude) section.
 
 ```yaml
 matrix:
   exclude:
-    - gemfile: Gemfile
+    - rvm: 1.9.2
+      gemfile: Gemfile
   include:
     - rvm: 1.9.2
 ```
 
-Inclusion adds on to the exclusion filter to be combined.  The example above
-shows an exclude for `rvm: 1.9.2` and `gemfile: Gemfile`.  However, the include
-states `rvm: 1.9.2`.  This means it will run only `rvm: 1.9.2` matrices except
-for when `gemfile: Gemfile`.  Put another way it can be thought of as the
-following groovy filter.
+`include` adds to the `exclude` filter combining into a more comprehensive
+filter.  The example above shows an `exclude` for `rvm: 1.9.2` and `gemfile:
+Gemfile`.  However, the `include` states `rvm: 1.9.2`.  This means it will run
+only `rvm: 1.9.2` (include) matrices except for when `gemfile: Gemfile` is
+matched (exclude).  Put another way it can be thought of as the following groovy
+filter.
 
 ```groovy
-!(rvm == "2.0.0" && gemfile == "Gemfile") && (rvm == "2.0.0")
+!(rvm == "1.9.2" && gemfile == "Gemfile") && (rvm == "1.9.2")
 ```
 
 A thorough explanation and example is provided in [this comment][#7-c1] and
 [this comment][#7-c2] of issue #7.
 
-
 ### Allow failures
+
+This feature is not currently supported.
 
 [`allow_failures`][blog-allow-failures] has not been implemented in the matrix
 build plugin.  There is an open feature request for matrixy project type
@@ -193,7 +198,6 @@ build plugin.  There is an open feature request for matrixy project type
 As pipeline support for Jervis expands, setting an unstable result for a
 [buildable axis][cbblog-unstable] will be researched as an allowed failure
 rather than failing the whole pipeline.
-
 
 # Matrix support by language
 
