@@ -215,7 +215,7 @@ script: python setup.py test
 
 The following toolchains can be customized for Python.
 
-# python
+### python
 
 ```yaml
 language: python
