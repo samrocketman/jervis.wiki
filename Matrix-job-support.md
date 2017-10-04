@@ -10,7 +10,8 @@ Jenkins.
 - [Environment matrix](#environment-matrix) (also explains one dimensional
   matrix)
 - [Multidimensional matrix builds](#multidimensional-matrix-builds) allow
-  N-dimensional matrices to build across multiple technologies.
+  N-dimensional matrices to build across multiple versions of multiple
+  technologies.
 - [Matrix filtering](#matrix-filtering) filters specific matrix axes to be
   built.
   - [Filter by exclude](#filter-by-exclude) filters buildable matrix axes with
