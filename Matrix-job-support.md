@@ -208,28 +208,37 @@ language.
 > tool](#matrix-support-by-tool) for a comprehensive list of known supported
 > tools.
 
-* [Android](#android)
-* [C](#c)
-* [C++](#c-1)
-* [Clojure](#clojure)
-* [C#](#c-sharp-c)
-* [D](#d)
-* [Erlang](#erlang)
-* [F#](#f-sharp-f)
-* [Go](#go)
-* [Groovy](#groovy)
-* [Haskell](#haskell)
-* [Java](#java)
-* [JavaScript (with Node.js)](#javascript-with-nodejs)
-* [Julia](#julia)
-* [Objective-C](#objective-c)
-* [Perl](#perl)
-* [PHP](#php)
-* [Python](#python)
-* [Ruby](#ruby)
-* [Rust](#rust)
-* [Scala](#scala)
-* [Visual Basic](#visual-basic)
+Fully supported languages (code and wiki docs):
+
+- [Groovy](#groovy)
+- [Java](#java)
+
+Nearly finished support (code but no wiki docs):
+
+- [C](#c)
+- [C++](#c-1)
+- [Erlang](#erlang)
+- [Go](#go)
+- [JavaScript (with Node.js)](#javascript-with-nodejs)
+- [Python](#python)
+- [Ruby](#ruby)
+- Shell
+
+Unfinished support (no/some code and no wiki docs):
+
+- [Android](#android)
+- [Clojure](#clojure)
+- [C#](#c-sharp-c)
+- [D](#d)
+- [F#](#f-sharp-f)
+- [Haskell](#haskell)
+- [Julia](#julia)
+- [Objective-C](#objective-c)
+- [Perl](#perl)
+- [PHP](#php)
+- [Rust](#rust)
+- [Scala](#scala)
+- [Visual Basic](#visual-basic)
 
 ### Android
 
