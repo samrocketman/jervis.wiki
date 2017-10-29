@@ -107,7 +107,15 @@ When you add the credential to Jenkins just be sure to set the password to the c
 
 # Enforcing stronger RSA keys
 
-As of Jervis 1.0 release, RSA private keys smaller than 2048 is no longer allowed.  If a Job DSL script or pipeline attempts to load a private key smaller than 1024 then the Job DSL script or pipeline script with fail with a `KeyPairDecodeException`.  While 2048 bit keys are the minimum allowed, 3096 bit RSA private keys are recommended.  To migrate to larger RSA keys do the following:
+As of Jervis 1.0 release, RSA private keys smaller than 2048 bits are no longer allowed.  If a Job DSL script or pipeline attempts to load a private key smaller than 1024 then the Job DSL script or pipeline script with fail with a `KeyPairDecodeException`.  While 2048 bit keys are the minimum allowed, 3096 bit RSA private keys are recommended.
+
+### Security recommendation
+
+Users should rotate their secrets entirely because their data was protected using a known broken RSA algorthm.  Data encrypted with this weaker algorithm should not be considered secure and will still be accessible in git history.  It is safer to assume the encrypted data was compromised.
+
+### Migrate secrets (not recommended)
+
+To migrate to larger RSA keys do the following:
 
 1. Generate a new private key (do not set a password, yet):
 
