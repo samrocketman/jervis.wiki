@@ -111,7 +111,7 @@ As of Jervis 1.0 release, RSA private keys smaller than 2048 bits are no longer 
 
 ### Security recommendation
 
-Users **should** rotate their secrets, rather than migrate, because their data was encrypted using a known broken RSA algorithm.  Data encrypted with this weaker algorithm is not considered secure and will still be accessible in git history.  It is safer to assume the encrypted data was compromised.  Even if the git history is "modified" it may still exist in cloned copies.
+Users **should** rotate their secrets, rather than migrate, because their data was encrypted using a known broken RSA algorithm.  Data encrypted with this weaker algorithm is not considered secure and will still be accessible in git history.  Even if the git history is "modified" it may still exist in cloned copies.  It is safer to assume the encrypted data was compromised.
 
 ### Migrate secrets (not recommended)
 
