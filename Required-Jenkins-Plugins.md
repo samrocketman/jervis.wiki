@@ -7,6 +7,7 @@ This list of plugins are required if one plans to use the Job DSL scripting libr
 - [Dashboard View][dashboard-view]
 - [Job DSL][job-dsl]
 - [Mask Passwords Plugin][mask-passwords]
+- [SCM Filter Branch PR Plugin][scm-filter-branch-pr]
 - [View Job Filters][view-job-filters]
 
 # Optional and Recommended plugins
@@ -45,3 +46,4 @@ Not necessarily to be installed but good for additional integrations.
 [view-job-filters]: https://plugins.jenkins.io/view-job-filters
 [workflow-aggregator]: https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Plugin
 [yet-another-docker-plugin]: http://wiki.jenkins-ci.org/display/JENKINS/Yet+Another+Docker+Plugin
+[scm-filter-branch-pr]: https://plugins.jenkins.io/scm-filter-branch-pr
