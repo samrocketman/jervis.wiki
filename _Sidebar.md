@@ -11,6 +11,7 @@
 
 ### [Admin Guide](Admin-Guide)
 
+- [Quickstart](Quickstart)
 - [Required Jenkins Plugins](Required-Jenkins-Plugins)
 - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
 
