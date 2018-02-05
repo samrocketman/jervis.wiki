@@ -12,7 +12,7 @@ This document outlines how I develop Jervis.
 
 Jervis needs to support compiling across multiple versions of Groovy and support multiple versions of JVM.  Mainly because Jenkins supports a wide array of these versions over time.  This requirement allows Jervis to support a wide array of Jenkins versions.
 
-Jervis supports JDK 7 and JDK 8.  JDK 6 is not supported.  Jervis supports all stable versions of Groovy between Groovy 1.8.9 and Groovy 2.4.X.
+Jervis supports JDK 7 and JDK 8.  Jervis supports all stable versions of Groovy between Groovy 1.8.9 and Groovy 2.4.X.  JDK 6 is not supported in any version of Jervis.
 
 Java Virtual Machine (JVM) versions supported by Jenkins.
 
