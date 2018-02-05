@@ -59,8 +59,9 @@ Code coverage reports provide analytics on how much code is covered by unit test
 
 The reporting tool used is [Cobertura][cobertura].  Unfortunately, [due to a bug in cobertura tracked by Jervis issue #39][#39], Cobertura is not able to accurately report Groovy code coverage in Groovy 2.1.0 and later.  In order to accurately generate code coverage reports, Groovy 1.8.9 is recommended.
 
-    export GROOVY_VERSION='1.8.9'
-    ./gradlew clean cobertura
+    GROOVY_VERSION='1.8.9' ./gradlew clean cobertura
+
+The generated report can be read by opening `./build/reports/cobertura/index.html` in a web browser.  Collecting the Cobertura report can be integrated with Jenkins by collecting `./build/reports/cobertura/coverage.xml`.
 
 [jervis-api]: http://sam.gleske.net/jervis-api/
 [jervis-api-exceptions]: http://sam.gleske.net/jervis-api/1.0/net/gleske/jervis/exceptions/package-summary.html
