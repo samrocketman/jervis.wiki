@@ -6,6 +6,17 @@ This document outlines how I develop Jervis.
 * `groovyConsole` is used to import and interactively play with Groovy classes.  To launch it execute `./gradlew console`.  Herein called the [Groovy console][groovyconsole].
 * Review the [jervis-api documentation][jervis-api].  jervis-api documentation is provided for each Maven Central release of Jervis.
 * Each jervis-api documentation page provides a `Sample Usage` section which gives an example for how to import and interact with that class in the Groovy console.
+* [Jervis exceptions][jervis-api-exceptions] are intentionally [written in Java][src-exceptions] due to a bug tracked by Jervis issue #82][#82].  This is because Jervis needs to support compiling across multiple versions of Groovy and support multiple versions of JVM.  Mainly because Jenkins supports a wide array of these versions over time.  This requirement allows Jervis to support a wide array of Jenkins versions.
+
+# Background: Jenkins support for JVM and Groovy
+
+Java Virtual Machine (JVM) versions supported by Jenkins.
+
+- TODO
+
+Groovy versions supported by Jenkins.
+
+- TODO
 
 # Prerequisites
 
@@ -42,7 +53,10 @@ The reporting tool used is [Cobertura][cobertura].  Unfortunately, [due to a bug
     ./gradlew clean cobertura
 
 [jervis-api]: http://sam.gleske.net/jervis-api/
+[jervis-api-exceptions]: http://sam.gleske.net/jervis-api/1.0/net/gleske/jervis/exceptions/package-summary.html
 [gradlew]: https://docs.gradle.org/current/userguide/gradle_wrapper.html
 [groovyconsole]: http://groovy-lang.org/groovyconsole.html
 [cobertura]: http://cobertura.github.io/cobertura/
 [#39]: https://github.com/samrocketman/jervis/issues/39
+[src-exceptions]: https://github.com/samrocketman/jervis/tree/master/src/main/groovy/net/gleske/jervis/exceptions
+[#82]: https://github.com/samrocketman/jervis/issues/82
