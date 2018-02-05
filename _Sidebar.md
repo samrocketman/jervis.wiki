@@ -11,6 +11,7 @@
 
 ### [Admin Guide](Admin-Guide)
 
- - [Required Jenkins Plugins](Required-Jenkins-Plugins)
+- [Required Jenkins Plugins](Required-Jenkins-Plugins)
+- [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
 
 ### [Development Guide](Development-Guide)
