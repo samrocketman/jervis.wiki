@@ -1,4 +1,6 @@
-Minimally Required plugins for Jervis:
+This list of plugins are required if one plans to use the Job DSL scripting library and shared pipeline library provided by this Jervis project.
+
+# Minimally Required plugins
 
 - [Pipeline][workflow-aggregator]
 - [Blue Ocean][blueocean]
@@ -7,8 +9,9 @@ Minimally Required plugins for Jervis:
 - [Mask Passwords Plugin][mask-passwords]
 - [View Job Filters][view-job-filters]
 
-Optional and Recommended plugins for Jervis which should probably be installed
-for a good user experience:
+# Optional and Recommended plugins
+
+Jenkins plugins which should probably be installed for a good user experience.
 
 - Agent: [Yet Another Docker Plugin][yet-another-docker-plugin]
 - Authentication: [GitHub Authentication Plugin][github-oauth]
@@ -19,7 +22,9 @@ for a good user experience:
 - Publishing: [HTML Publisher plugin][htmlpublisher]
 - Publishing: [Javadoc Plugin][javadoc]
 
-Not necessarily installed but still likeable for additional integrations:
+# Other recommended plugins
+
+Not necessarily to be installed but good for additional integrations.
 
 - [JIRA plugin][jira]
 - [Rich Text Publisher Plugin][rich-text-publisher-plugin]
