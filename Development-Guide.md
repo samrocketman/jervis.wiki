@@ -6,17 +6,27 @@ This document outlines how I develop Jervis.
 * `groovyConsole` is used to import and interactively play with Groovy classes.  To launch it execute `./gradlew console`.  Herein called the [Groovy console][groovyconsole].
 * Review the [jervis-api documentation][jervis-api].  jervis-api documentation is provided for each Maven Central release of Jervis.
 * Each jervis-api documentation page provides a `Sample Usage` section which gives an example for how to import and interact with that class in the Groovy console.
-* [Jervis exceptions][jervis-api-exceptions] are intentionally [written in Java][src-exceptions] due to a bug tracked by Jervis issue #82][#82].  This is because Jervis needs to support compiling across multiple versions of Groovy and support multiple versions of JVM.  Mainly because Jenkins supports a wide array of these versions over time.  This requirement allows Jervis to support a wide array of Jenkins versions.
+* [Jervis exceptions][jervis-api-exceptions] are intentionally [written in Java][src-exceptions] due to a bug tracked by Jervis issue #82][#82].  Exceptions should continue to be written in Java and not Groovy.
 
 # Background: Jenkins support for JVM and Groovy
 
+Jervis needs to support compiling across multiple versions of Groovy and support multiple versions of JVM.  Mainly because Jenkins supports a wide array of these versions over time.  This requirement allows Jervis to support a wide array of Jenkins versions.
+
+Jervis supports JDK 7 and JDK 8.  JDK 6 is not supported.  Jervis supports all stable versions of Groovy between Groovy 1.8.9 and Groovy 2.4.X.
+
 Java Virtual Machine (JVM) versions supported by Jenkins.
 
-- TODO
+- JDK 7 is supported on Jenkins versions prior to 2.54.
+- Jenkins 2.54 and later [requires JDK 8][jenkins-java-8].
 
 Groovy versions supported by Jenkins.
 
-- TODO
+- Jenkins 1.x uses Groovy 1.8.9
+- Jenkins 2.0 onward uses Groovy 2.4.6
+- Jenkins 2.47 onward uses Groovy 2.4.8
+- Jenkins 2.61 onward uses Groovy 2.4.11
+
+In general, Jervis is regularly tested with the latest stable version of Groovy 2.4.X.  Groovy 2.5 has not been released as of this writing.  Support will be updated as necessary.
 
 # Prerequisites
 
