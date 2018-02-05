@@ -71,3 +71,4 @@ The reporting tool used is [Cobertura][cobertura].  Unfortunately, [due to a bug
 [src-exceptions]: https://github.com/samrocketman/jervis/tree/master/src/main/groovy/net/gleske/jervis/exceptions
 [#82]: https://github.com/samrocketman/jervis/issues/82
 [travis-yml]: https://github.com/samrocketman/jervis/blob/master/.travis.yml
+[jenkins-java-8]: https://jenkins.io/blog/2017/04/10/jenkins-has-upgraded-to-java-8/
