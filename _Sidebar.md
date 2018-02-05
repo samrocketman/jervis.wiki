@@ -10,3 +10,5 @@
   - [Secure secrets in repositories](Secure-secrets-in-repositories)
 
 ### [Admin Guide](Admin-Guide)
+
+### [Development Guide](Development-Guide)
