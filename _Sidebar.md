@@ -19,6 +19,7 @@
   - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
   - Key security concepts
 - Operationalize Jenkins
+  - High availability
 - Extending support
   - [platforms file spec](Specification-for-platforms-file)
   - [toolchains file spec](Specification-for-toolchains-file)
