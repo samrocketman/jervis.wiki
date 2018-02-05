@@ -4,7 +4,7 @@ Welcome to the jervis wiki!  **Use the table of contents to the right** to navig
 - [[Admin Guide]]
 - [[Development Guide]]
 
-# Jenkins as a service
+# Jervis: Jenkins as a service
 
 a.k.a. Builds as a service or CI/CD as a service
 
