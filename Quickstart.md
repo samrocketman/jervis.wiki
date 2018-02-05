@@ -1,3 +1,5 @@
+> WARNING: this page is out of date and must be rewritten
+
 # Really Quick Quickstart guide
 
 Make use of [Jervis Bootstrap][bootstrap].  This is meant for spinning up a Jenkins instance really fast.  This is great for demo purposes, trying out Jervis, and developing quick patches.
