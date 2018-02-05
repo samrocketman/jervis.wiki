@@ -5,6 +5,7 @@ This list of plugins are required if one plans to use the Job DSL scripting libr
 - [Pipeline][workflow-aggregator] - Used by Jervis to run `.jervis.yml` and `.travis.yml` build scripts.
 - [Blue Ocean][blueocean] - A UI for beautifully rendering Jenkins pipelines.
 - [Dashboard View][dashboard-view] - A dashboard where documentation assisting user onboarding can exist.  The front page of Jenkins should help a user get started.
+- [Rich Text Publisher Plugin][rich-text-publisher-plugin] - Required by Dashboard View plugin to provide a clean onboarding experience.
 - [Job DSL][job-dsl] - Generates multibranch pipeline jobs from Jervis build scripts.
 - [Mask Passwords Plugin][mask-passwords] - For securing secrets in Jenkins build console output.  It masks passwords from being accidentally printed to the console.
 - [SCM Filter Branch PR Plugin][scm-filter-branch-pr] - A multi-branch pipeline filter for including pull requests in addition to including branches.
@@ -28,7 +29,6 @@ Jenkins plugins which should probably be installed for a good user experience.
 Not necessarily to be installed but good for additional integrations.
 
 - [JIRA plugin][jira]
-- [Rich Text Publisher Plugin][rich-text-publisher-plugin]
 
 [antisamy-markup-formatter]: http://wiki.jenkins-ci.org/display/JENKINS/OWASP+Markup+Formatter+Plugin
 [blueocean]: https://wiki.jenkins-ci.org/display/JENKINS/Blue+Ocean+Plugin
