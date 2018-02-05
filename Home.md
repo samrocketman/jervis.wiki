@@ -4,6 +4,8 @@ Welcome to the jervis wiki!  **Use the table of contents to the right** to navig
 - [[Admin Guide]]
 - [[Development Guide]]
 
+# Jenkins as a service
+
 Jervis is [Sam Gleske](https://github.com/samrocketman)'s vision of a good way to roll out Jenkins as a service in very large organizations.  Key tenets of this vision include:
 
 - Onboarding is a basic and fast process.  No tickets should be required to a dependent team in order for developers to add new projects to Jenkins.  Creating projects in
