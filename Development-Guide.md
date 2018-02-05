@@ -1,66 +1,48 @@
 # About Developing Jervis
 
-This document outlines how I develop Jervis.  I use `vim` as my IDE.  To test
-out classes interactively I'll use the `groovyConsole` when the working
-directory is `src/main/groovy` relative to the root of the repository.  When
-opening `groovyConsole` it adds the current working directory to the classpath.
-This allows me to import Jervis classes and run `Sample Usage` code from the
-groovydoc documentation.
+This document outlines how I develop Jervis.
 
-# Building Jervis
+* I use `vim` to edit files but any text editor or IDE will do.
+* `groovyConsole` is used to import and interactively play with Groovy classes.  To launch it execute `./gradlew console`.  Herein called the [Groovy console][groovyconsole].
+* Review the [jervis-api documentation][jervis-api].  jervis-api documentation is provided for each Maven Central release of Jervis.
+* Each jervis-api documentation page provides a `Sample Usage` section which gives an example for how to import and interact with that class in the Groovy console.
 
-## Dependencies
+# Prerequisites
 
-Groovy and Gradle must be installed.  Here are some of my system components.
+Oracle Java JDK 8 is recommended but any flavor of OpenJDK 8 is also supported.  No other prerequisites are required.  [Gradle wrapper][gradlew] self bootstraps all necessary dependencies.
 
-* KUbuntu 14.04 Linux
-* Gradle 2.2.1 (when using the `gradlew` script)
-* Groovy 1.8.9 (when using `groovyConsole`)
-* OpenJDK Runtime Environment (IcedTea 2.5.4) (7u75-2.5.4-1~trusty1)
+# Build Jervis
 
-It is recommended to use [gvm][gvm] to run `groovyConsole` in other versions of groovy.
+Run unit tests and package up the library jars.  This step will automatically assemble dependencies.  Though, `./gradlew assemble` can be used to only download dependencies and do nothing else.
 
-Installing prerequisites on KUbuntu.
+    ./gradlew clean check Jar
 
-    sudo apt-get install gradle groovy openjdk-7-jdk
-    curl -s get.gvmtool.net > /tmp/gvm-install.sh
-    #analyze /tmp/gvm-install.sh to be sure it's not doing anything malicious
-    bash < /tmp/gvm-install.sh
-    source "${HOME}/.gvm/bin/gvm-init.sh"
-    gvm install groovy 1.8.9
-    #make groovy 1.8.9 the default
-    gvm default groovy 1.8.9
+To only run unit tests then simply run `./gradlew clean check`.  The version of Groovy used to build Jervis can be customized via the `GROOVY_VERSION` environment variable.
 
-To simplify loading groovy ensure you add the following to your `.bashrc` file.
+    export GROOVY_VERSION='2.0.8'
+    ./gradlew clean check Jar
 
-    source "${HOME}/.gvm/bin/gvm-init.sh"
+Jervis supports building in all stable Groovy versions since Groovy 1.8.9.
 
-## Build
+# Generate API documentation
 
-Assemble dependencies.
-
-    ./gradlew assemble
-
-Run unit tests.
-
-    ./gradlew check
-
-Create a `jervis.jar` (only useful if using Jervis as a library class for your
-own development).
-
-    ./gradlew build
-
-Generate Jervis API documentation.  See the documentation in
-`build/docs/groovydoc/`.
+Sometimes a local development copy of jervis-api documentation is desirable.
 
     ./gradlew groovydoc
 
-Generate a test coverage report.  See the report in `build/reports/cobertura`.
+Open `./build/docs/groovydoc/index.html` in a web browser to view the documentation.  Different styled documentation will be generated depending on the version of Groovy defined in the `GROOVY_VERSION` environment variable.
 
-    ./gradlew cobertura
+# Generate code coverage reports
 
-Test against another version of groovy.
+Code coverage reports provide analytics on how much code is covered by unit tests.  Jervis has much higher than 100% code coverage because unit tests are covering all desired behavior and not just number of lines covered by tests.
 
-    GROOVY_VERSION="2.2.2" ./gradlew check
+The reporting tool used is [Cobertura][cobertura].  Unfortunately, [due to a bug in cobertura tracked by Jervis issue #39][#39], Cobertura is not able to accurately report Groovy code coverage in Groovy 2.1.0 and later.  In order to accurately generate code coverage reports, Groovy 1.8.9 is recommended.
 
-[gvm]: http://gvmtool.net/
+    export GROOVY_VERSION='1.8.9'
+    ./gradlew clean cobertura
+
+[jervis-api]: http://sam.gleske.net/jervis-api/
+[gradlew]: https://docs.gradle.org/current/userguide/gradle_wrapper.html
+[groovyconsole]: http://groovy-lang.org/groovyconsole.html
+[cobertura]: http://cobertura.github.io/cobertura/
+[#39]: https://github.com/samrocketman/jervis/issues/39
