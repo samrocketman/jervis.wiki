@@ -1,4 +1,4 @@
-This list of plugins are required if one plans to use the Job DSL scripting library and shared pipeline library provided by this Jervis project.
+This list of plugins are required if one plans to use the Job DSL scripting library and shared pipeline library provided by this Jervis project.  If you start from `jenkins-bootstrap-jervis`, then this page is purely informational.
 
 # Minimally Required plugins
 
