@@ -8,6 +8,11 @@ This document outlines how I develop Jervis.
 * Each jervis-api documentation page provides a `Sample Usage` section which gives an example for how to import and interact with that class in the Groovy console.
 * [Jervis exceptions][jervis-api-exceptions] are intentionally [written in Java][src-exceptions] due to a bug tracked by Jervis issue #82][#82].  Exceptions should continue to be written in Java and not Groovy.
 
+Other than the main Groovy and Java source code, this repository provides examples of [Job DSL plugin][job-dsl] scripts and [Pipeline shared library][pipeline-lib] scripts.
+
+* Job DSL scripts - scripts available in [`jobs/`](https://github.com/samrocketman/jervis/tree/master/jobs) and [`resources/`](https://github.com/samrocketman/jervis/tree/master/resources) directory.
+* Pipeline global shared library scripts - scripts available in [`resources/`](https://github.com/samrocketman/jervis/tree/master/resources) and [`vars/`](https://github.com/samrocketman/jervis/tree/master/vars) directory.
+
 # Background: JDK and Groovy support
 
 Jervis needs to support compiling across multiple versions of Groovy and support multiple versions of JVM.  Mainly because Jenkins supports a wide array of these versions over time.  This requirement allows Jervis to support a wide array of Jenkins versions.
@@ -81,3 +86,5 @@ Jervis development can be built in Jenkins which is configured to use Jervis.  R
 [#82]: https://github.com/samrocketman/jervis/issues/82
 [travis-yml]: https://github.com/samrocketman/jervis/blob/master/.travis.yml
 [jenkins-java-8]: https://jenkins.io/blog/2017/04/10/jenkins-has-upgraded-to-java-8/
+[job-dsl]: https://plugins.jenkins.io/job-dsl
+[pipeline-lib]: https://jenkins.io/doc/book/pipeline/shared-libraries/
