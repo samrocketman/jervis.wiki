@@ -61,7 +61,15 @@ The reporting tool used is [Cobertura][cobertura].  Unfortunately, [due to a bug
 
     GROOVY_VERSION='1.8.9' ./gradlew clean cobertura
 
-The generated report can be read by opening `./build/reports/cobertura/index.html` in a web browser.  Collecting the Cobertura report can be integrated with Jenkins by collecting `./build/reports/cobertura/coverage.xml`.
+The generated report can be read by opening `./build/reports/cobertura/index.html` in a web browser.
+
+# Integrating with Jenkins
+
+Jervis development can be built in Jenkins which is configured to use Jervis.  Refer to the [`.travis.yml` file][travis-yml] which is the Jervis build script.
+
+* Unit test reports are collected from `./build/test-results/*.xml`.
+* Cobertura coverage report is collected from `./build/reports/cobertura/coverage.xml`.
+* Build artifacts are collected from `./build/libs/*.jar`.
 
 [jervis-api]: http://sam.gleske.net/jervis-api/
 [jervis-api-exceptions]: http://sam.gleske.net/jervis-api/1.0/net/gleske/jervis/exceptions/package-summary.html
