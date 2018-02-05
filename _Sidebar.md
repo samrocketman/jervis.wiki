@@ -15,5 +15,9 @@
 - [Quickstart](Quickstart)
 - [Required Jenkins Plugins](Required-Jenkins-Plugins)
 - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
+- Extending support
+  - [platforms file spec](Specification-for-platforms-file)
+  - [toolchains file spec](Specification-for-toolchains-file)
+  - [lifecycles file spec](Specification-for-lifecycles-file)
 
 ### [Development Guide](Development-Guide)
