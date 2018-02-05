@@ -5,9 +5,10 @@
 - [Build overview](Build-overview)
 - [Supported languages](Supported-Languages)
 - [Supported build tools](Supported-Tools)
-- Additional support:
+- Additional topics:
   - [Matrix job support](Matrix-job-support)
   - [Secure secrets in repositories](Secure-secrets-in-repositories)
+  - [Pipeline support](Pipeline-support)
 
 ### [Admin Guide](Admin-Guide)
 
