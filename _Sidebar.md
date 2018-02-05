@@ -13,8 +13,11 @@
 ### [Admin Guide](Admin-Guide)
 
 - [Quickstart](Quickstart)
-- [Required Jenkins Plugins](Required-Jenkins-Plugins)
-- [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
+- Background information
+  - [Required Jenkins Plugins](Required-Jenkins-Plugins)
+  - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)\
+  - Key security concepts
+- Operationalize Jenkins
 - Extending support
   - [platforms file spec](Specification-for-platforms-file)
   - [toolchains file spec](Specification-for-toolchains-file)
