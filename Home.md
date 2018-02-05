@@ -1,21 +1,13 @@
-Welcome to the jervis wiki!  The wiki is organized into a few guides depending
-on the audience
+Welcome to the jervis wiki!  **Use the table of contents to the right** to navigate to your desired guide.
 
-# List of guides
+Jervis is [Sam Gleske](https://github.com/samrocketman)'s vision of a good way to roll out Jenkins as a service in very large organizations.  Key tenets of this vision include:
 
-- [[User Guide]] - End users who would be using Jervis in [Jenkins
-  pipelines][pipelines] to build and deliver their projects using Jenkins.
-- [[Admin Guide]] - For Jenkins administrators who wish to roll out a new
-  Jenkins instance supporting Jervis.
-- Development Guide - See the latest published [Jervis API][api].
-  - Jervis in Job DSL scripts - scripts available in [`jobs/`][job] and
-    [`resources/`][res] directory.
-  - Jervis in a [pipeline global shared library][global] - scripts available in
-    [`resources/`][res] and [`vars/`][var] directory.
+- Onboarding is a basic and fast process.  No tickets should be required to a dependent team in order for developers to add new projects to Jenkins.  Creating projects in
+- Keep code review and regular verify builds a corner stone of how developers integrate work.
+- Security as part of the design.  Segregated build and deployment environments; projects must not be allowed to affect each other.  Support for project and teams managed secrets without the need to store them plaintext within repositories; managing secrets should be self service in order to not require a ticket to a dependent team.
+- Highly flexible and open configurations so anybody can use or contribute.  Not all companies have the same requirements so Jervis is designed to support multiple platforms and operating systems.
+- Flexible build environment.  Non-privileged containers should provide root access to build environments so developers can support themselves if the system does not support their project.  A developer should be able to install their own tooling in their build environment as part of setting up their build if necessary.
 
-[api]: http://samrocketman.github.io/jervis-api/
-[global]: https://jenkins.io/doc/book/pipeline/shared-libraries/
-[job]: https://github.com/samrocketman/jervis/tree/master/jobs
-[pipelines]: https://jenkins.io/doc/book/pipeline/
-[res]: https://github.com/samrocketman/jervis/tree/master/resources
-[var]: https://github.com/samrocketman/jervis/tree/master/vars
+This vision is not just a theory.  Jervis is used in practice by more than one Fortune 50 company with thousands of users and even more projects per Jenkins master.
+
+Refer to the [README to learn more about Jervis itself](https://github.com/samrocketman/jervis#more-about-jervis).
