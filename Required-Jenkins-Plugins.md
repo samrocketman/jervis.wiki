@@ -2,13 +2,13 @@ This list of plugins are required if one plans to use the Job DSL scripting libr
 
 # Minimally Required plugins
 
-- [Pipeline][workflow-aggregator]
-- [Blue Ocean][blueocean]
-- [Dashboard View][dashboard-view]
-- [Job DSL][job-dsl]
-- [Mask Passwords Plugin][mask-passwords]
-- [SCM Filter Branch PR Plugin][scm-filter-branch-pr]
-- [View Job Filters][view-job-filters]
+- [Pipeline][workflow-aggregator] - Used by Jervis to run `.jervis.yml` and `.travis.yml` build scripts.
+- [Blue Ocean][blueocean] - A UI for beautifully rendering Jenkins pipelines.
+- [Dashboard View][dashboard-view] - A dashboard where documentation assisting user onboarding can exist.  The front page of Jenkins should help a user get started.
+- [Job DSL][job-dsl] - Generates multibranch pipeline jobs from Jervis build scripts.
+- [Mask Passwords Plugin][mask-passwords] - For securing secrets in Jenkins build console output.  It masks passwords from being accidentally printed to the console.
+- [SCM Filter Branch PR Plugin][scm-filter-branch-pr] - A multi-branch pipeline filter for including pull requests in addition to including branches.
+- [View Job Filters][view-job-filters] - Augments Jenkins ability to display projects in a view using regular expressions and other filters instead of just selecting individual jobs.
 
 # Optional and Recommended plugins
 
