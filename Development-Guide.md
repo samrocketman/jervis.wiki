@@ -8,7 +8,7 @@ This document outlines how I develop Jervis.
 * Each jervis-api documentation page provides a `Sample Usage` section which gives an example for how to import and interact with that class in the Groovy console.
 * [Jervis exceptions][jervis-api-exceptions] are intentionally [written in Java][src-exceptions] due to a bug tracked by Jervis issue #82][#82].  Exceptions should continue to be written in Java and not Groovy.
 
-# Background: Jenkins support for JVM and Groovy
+# Background: JDK and Groovy support
 
 Jervis needs to support compiling across multiple versions of Groovy and support multiple versions of JVM.  Mainly because Jenkins supports a wide array of these versions over time.  This requirement allows Jervis to support a wide array of Jenkins versions.
 
