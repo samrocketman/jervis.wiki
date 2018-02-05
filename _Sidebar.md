@@ -16,7 +16,7 @@
 - Background information
   - Admin knowledge checklist
   - [Required Jenkins Plugins](Required-Jenkins-Plugins)
-  - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)\
+  - [Labels for Jenkins Agents](Labels-for-Jenkins-Agents)
   - Key security concepts
 - Operationalize Jenkins
 - Extending support
