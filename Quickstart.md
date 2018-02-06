@@ -1,29 +1,25 @@
-> WARNING: this page is out of date and must be rewritten
+The fastest way to get started is by making use of the [jenkins-bootstrap-jervis][bootstrap] project.
 
-# Really Quick Quickstart guide
+# Features of the bootstrap
 
-Make use of [Jervis Bootstrap][bootstrap].  This is meant for spinning up a Jenkins instance really fast.  This is great for demo purposes, trying out Jervis, and developing quick patches.
+Can build an immutable package of Jenkins and plugins pinning the exact version of all in the package.  The following formats are generated.
 
-    git clone https://github.com/samrocketman/jervis-bootstrap.git
-    cd jervis-bootstrap
-    ./jervis_bootstrap.sh
+- rpm
+- deb
+- tar
+- Docker image
 
-Once that's done running simply visit `https://localhost:8080/` and start working!  Jenkins is provisioned within that git repository and all files related to it, including `JENKINS_HOME`, exist inside of the `jervis-bootstrap` repository.  This makes management and cleanup easy.
+# Getting started locally
 
-# Controlling bootstrapped Jenkins
+The jenkins-bootstrap-jervis project is designed to start and configure a local Jenkins instance as well as packaging for production.  This allows admins to test changes and upgrades easily.
 
-You can control the bootstrapped Jenkins with a script that was downloaded during the bootstrap process, `provision_jenkins.sh`.
-
-Stop Jenkins
-
-    ./provision_jenkins.sh stop
-
-Start Jenkins
-
-    ./provision_jenkins.sh start
-
-Restart Jenkins
-
-    ./provision_jenkins.sh restart
+```shell
+git clone --recursive https://github.com/samrocketman/jenkins-bootstrap-jervis
+cd jenkins-bootstrap-jervis/
+#copy the settings and fill them out
+cp settings.groovy.EXAMPLE settings.groovy
+#bootstrap locally
+./jervis_bootstrap.sh
+```
 
 [bootstrap]: https://github.com/samrocketman/jenkins-bootstrap-jervis
