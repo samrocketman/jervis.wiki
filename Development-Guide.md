@@ -26,10 +26,12 @@ Java Virtual Machine (JVM) versions supported by Jenkins.
 
 Groovy versions supported by Jenkins.
 
-- Jenkins 1.x uses Groovy 1.8.9
-- Jenkins 2.0 onward uses Groovy 2.4.6
-- Jenkins 2.47 onward uses Groovy 2.4.8
-- Jenkins 2.61 onward uses Groovy 2.4.11
+| Embedded Groovy | By Jenkins version |
+| --- | --- |
+| Groovy 1.8.9 | Jenkins 1.x |
+| Groovy 2.4.6 | Jenkins 2.0+ |
+| Groovy 2.4.8 | Jenkins 2.47+ |
+| Groovy 2.4.11 | Jenkins 2.61+ |
 
 In general, Jervis is [regularly tested][travis-yml] with Groovy 1.8.9, latest stable major Groovy version used by Jenkins weekly, and the next release of Groovy in order to lead support for next revisions of Groovy which may be included by Jenkins in the future.
 
