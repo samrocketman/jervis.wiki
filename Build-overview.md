@@ -94,6 +94,8 @@ branch it will not propagate to other branches.
 
 ### Using regular expressions
 
+> Note: if using a regular expressions within an `only` (whitelist) filter on the default branch, then this will become a regex to apply filtering on all branches.  Even if branches specify an `except` filter, the `only` filter from the default branch will override it.  If the default branch is using an `except` filter or no branch filter, then a whitelist will be determined per branch.  This is in context of Jervis generating a multibranch pipeline job.
+
 You can use regular expressions to whitelist or blacklist branches:
 
 ```yaml
