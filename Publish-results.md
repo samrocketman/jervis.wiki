@@ -106,12 +106,16 @@ jenkins:
       path: 'build/reports/cobertura/coverage.xml'
       autoUpdateHealth: false
       autoUpdateStability: false
+      failNoReports: false
       failUnhealthy: false
       failUnstable: false
       maxNumberOfBuilds: 0
       onlyStable: false
       sourceEncoding: 'ASCII'
       zoomCoverageChart: false
+      methodCoverageTargets: '80, 0, 0'
+      lineCoverageTargets: '80, 0, 0'
+      conditionalCoverageTargets: '70, 0, 0'
 ```
 
 The options are documented in the [Jenkins source code cobertura plugin][cobertura-plugin].
