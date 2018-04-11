@@ -3,8 +3,9 @@ Publishing the results of a build could be a number of different types of artifa
 Currently, the existing supported results collected are:
 
 - `artifacts` - Binary artifacts.
-- `junit` - Java unit test reports (or junit-compatible XML).
 - `cobertura` - cobertura code coverage results.
+- `html` - publish an HTML report.
+- `junit` - Java unit test reports (or junit-compatible XML).
 
 There is a short and long format for publishing results.  The following is example YAML of short format for publishing results.
 
