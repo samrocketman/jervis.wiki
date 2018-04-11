@@ -114,24 +114,6 @@ jenkins:
       zoomCoverageChart: false
 ```
 
-The options are documented in the Jenkins source code in the following places.
+The options are documented in the [Jenkins source code cobertura plugin][cobertura-plugin].
 
-- [cobertura `path`][cobertura-path].
-- [cobertura `autoUpdateHealth`][cobertura-autoUpdateHealth].
-- [cobetura `autoUpdateStability`][cobertura-autoUpdateStability].
-- [cobertura `failUnhealthy`][cobertura-failUnhealthy].
-- [cobertura `failUnstable`][cobertura-failUnstable].
-- [cobertura `maxNumberOfBuilds`][cobertura-maxNumberOfBuilds].
-- [cobertura `onlyStable`][cobertura-onlyStable].
-- [cobertura `sourceEncoding`][cobertura-sourceEncoding].
-- [cobertura `zoomCoverageChart`][cobertura-zoomCoverageChart].
-
-[cobertura-path]: 
-[cobertura-autoUpdateHealth]: 
-[cobertura-autoUpdateStability]: 
-[cobertura-failUnhealthy]: 
-[cobertura-failUnstable]: 
-[cobertura-maxNumberOfBuilds]: 
-[cobertura-onlyStable]: 
-[cobertura-sourceEncoding]: 
-[cobertura-zoomCoverageChart]: 
+[cobertura-plugin]: https://github.com/jenkinsci/cobertura-plugin/blob/master/src/main/resources/hudson/plugins/cobertura/CoberturaPublisher/config.properties
