@@ -38,3 +38,17 @@ jenkins:
       caseSensitive: true
       defaultExcludes: true
 ```
+
+The options are documented in the Jenkins source code in the following places.
+
+- [artifacts `path`][artifacts-path].
+- [artifacts `excludes`][artifacts-excludes].
+- [artifacts `allowEmptyArchive`][artifacts-allowEmptyArchive].
+- [artifacts `caseSensitive`][artifacts-caseSensitive].
+- [artifacts `defaultExcludes`][artifacts-defaultExcludes].
+
+[artifacts-defaultExcludes]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-defaultExcludes.properties
+[artifacts-caseSensitive]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-caseSensitive.html
+[artifacts-allowEmptyArchive]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-allowEmptyArchive.html
+[artifacts-excludes]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-excludes.html
+[artifacts-path]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-artifacts.html
