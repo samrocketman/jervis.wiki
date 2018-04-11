@@ -5,6 +5,7 @@
 - [Build overview](Build-overview)
 - [Supported languages](Supported-Languages)
 - [Supported build tools](Supported-Tools)
+- [Publish results](Publish-results)
 - Additional topics:
   - [Matrix job support](Matrix-job-support)
   - [Secure secrets in repositories](Secure-secrets-in-repositories)
