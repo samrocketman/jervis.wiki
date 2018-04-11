@@ -52,3 +52,20 @@ The options are documented in the Jenkins source code in the following places.
 [artifacts-allowEmptyArchive]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-allowEmptyArchive.html
 [artifacts-excludes]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-excludes.html
 [artifacts-path]: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/resources/hudson/tasks/ArtifactArchiver/help-artifacts.html
+
+# Collect JUnit reports
+
+JUnit YAML only has a short form:
+
+```yaml
+jenkins:
+  collect:
+```
+
+# Collect Cobertura coverage reports
+
+Customize behavior using the long form.  The following has defaults defined for the short form:
+
+```yaml
+
+```
