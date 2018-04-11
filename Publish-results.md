@@ -60,7 +60,9 @@ JUnit YAML only has a short form:
 ```yaml
 jenkins:
   collect:
+    junit: build/test-results/*.xml
 ```
+
 
 # Collect Cobertura coverage reports
 
