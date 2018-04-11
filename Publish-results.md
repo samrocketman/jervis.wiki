@@ -82,10 +82,10 @@ The options are documented in the Jenkins source code in the following places.
 - [junit `healthScaleFactor`][junit-healthScaleFactor].
 - [junit `keepLongStdio`][junit-keepLongStdio].
 
-[junit-path]: 
-[junit-allowEmptyResults]: 
-[junit-healthScaleFactor]: 
-[junit-keepLongStdio]: 
+[junit-path]: https://github.com/jenkinsci/junit-plugin/blob/master/src/main/resources/hudson/tasks/junit/JUnitResultArchiver/help.html
+[junit-allowEmptyResults]: https://github.com/jenkinsci/junit-plugin/blob/master/src/main/resources/hudson/tasks/junit/JUnitResultArchiver/help-allowEmptyResults.html
+[junit-healthScaleFactor]: https://github.com/jenkinsci/junit-plugin/blob/master/src/main/resources/hudson/tasks/junit/JUnitResultArchiver/help-healthScaleFactor.html
+[junit-keepLongStdio]: https://github.com/jenkinsci/junit-plugin/blob/master/src/main/resources/hudson/tasks/junit/JUnitResultArchiver/help-keepLongStdio.html
 
 # Collect Cobertura coverage reports
 
