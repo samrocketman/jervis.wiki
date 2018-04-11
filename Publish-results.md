@@ -16,3 +16,25 @@ jenkins:
     cobertura: 'path to coverage.xml'
 ```
 
+# Collect artifacts
+
+Short form example:
+
+```yaml
+jenkins:
+  collect:
+    artifacts: 'build/libs/*.jar'
+```
+
+The short form assumes defaults from the long form YAML.  The following is the long form example including defaults for each value when the short form is used.
+
+```yaml
+jenkins:
+  collect:
+    artifacts:
+      path: 'build/libs/*.jar'
+      excludes: ''
+      allowEmptyArchive: false
+      caseSensitive: true
+      defaultExcludes: true
+```
