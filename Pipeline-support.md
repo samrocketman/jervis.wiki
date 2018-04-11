@@ -8,4 +8,3 @@ Jervis runs by default within a pipeline environment.  Jervis will automatically
   jenkins:
     pipeline_jenkinsfile: 'custom/path/to/Jenkinsfile'
   ```
-
