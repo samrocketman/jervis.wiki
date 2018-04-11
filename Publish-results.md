@@ -89,8 +89,49 @@ The options are documented in the Jenkins source code in the following places.
 
 # Collect Cobertura coverage reports
 
+Short form example:
+
+```yaml
+jenkins:
+  collect:
+    cobertura: 'build/reports/cobertura/coverage.xml'
+```
+
 Customize behavior using the long form.  The following has defaults defined for the short form:
 
 ```yaml
-
+jenkins:
+  collect:
+    cobertura:
+      path: 'build/reports/cobertura/coverage.xml'
+      autoUpdateHealth: false
+      autoUpdateStability: false
+      failUnhealthy: false
+      failUnstable: false
+      maxNumberOfBuilds: 0
+      onlyStable: false
+      sourceEncoding: 'ASCII'
+      zoomCoverageChart: false
 ```
+
+The options are documented in the Jenkins source code in the following places.
+
+- [cobertura `path`][cobertura-path].
+- [cobertura `autoUpdateHealth`][cobertura-autoUpdateHealth].
+- [cobetura `autoUpdateStability`][cobertura-autoUpdateStability].
+- [cobertura `failUnhealthy`][cobertura-failUnhealthy].
+- [cobertura `failUnstable`][cobertura-failUnstable].
+- [cobertura `maxNumberOfBuilds`][cobertura-maxNumberOfBuilds].
+- [cobertura `onlyStable`][cobertura-onlyStable].
+- [cobertura `sourceEncoding`][cobertura-sourceEncoding].
+- [cobertura `zoomCoverageChart`][cobertura-zoomCoverageChart].
+
+[cobertura-path]: 
+[cobertura-autoUpdateHealth]: 
+[cobertura-autoUpdateStability]: 
+[cobertura-failUnhealthy]: 
+[cobertura-failUnstable]: 
+[cobertura-maxNumberOfBuilds]: 
+[cobertura-onlyStable]: 
+[cobertura-sourceEncoding]: 
+[cobertura-zoomCoverageChart]: 
