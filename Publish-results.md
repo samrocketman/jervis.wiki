@@ -55,14 +55,37 @@ The options are documented in the Jenkins source code in the following places.
 
 # Collect JUnit reports
 
-JUnit YAML only has a short form:
+Short form example:
 
 ```yaml
 jenkins:
   collect:
-    junit: build/test-results/*.xml
+    junit: 'build/test-results/*.xml'
 ```
 
+Customize behavior using the long form.  The following has defaults defined for the short form:
+
+```yaml
+jenkins:
+  collect:
+    junit:
+      path: 'build/test-results/*.xml'
+      allowEmptyResults: false
+      healthScaleFactor: 1.0
+      keepLongStdio: false
+```
+
+The options are documented in the Jenkins source code in the following places.
+
+- [junit `path`][junit-path].
+- [junit `allowEmptyResults`][junit-allowEmptyResults].
+- [junit `healthScaleFactor`][junit-healthScaleFactor].
+- [junit `keepLongStdio`][junit-keepLongStdio].
+
+[junit-path]: 
+[junit-allowEmptyResults]: 
+[junit-healthScaleFactor]: 
+[junit-keepLongStdio]: 
 
 # Collect Cobertura coverage reports
 
