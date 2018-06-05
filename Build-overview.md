@@ -28,7 +28,7 @@ process happens no matter what language is being built.
 The following options are not implemented.  See also issue https://github.com/samrocketman/jervis/issues/130
 
 * `after_success` or `after_failure` - Execute commands depending on the outcome
-  of the build.  (provided by the Post-Build Script Jenkins Plug-in).
+  of the build.
 * `after_script` - Always execute these commands after the build.
 
 # Define custom build lifecycle commands
@@ -44,9 +44,6 @@ before_install: sudo apt-get install python-pip mariadb
 install: pip install -r requirements.txt
 before_script: sudo mysql < database.mysql
 script: python setup.py test
-after_success: some command
-after_failure: some command
-after_script: some command
 ```
 
 Here is a sample `.jervis.yml` with some of the build lifecycles (non-matrix build) executing multiple commands.
@@ -60,10 +57,7 @@ before_install:
   - source "${VIRTUALENV}"/bin/activate
 install: pip install -r requirements.txt
 before_script:
-  - sudo mysql < database.mysql
-after_script:
-  - some command
-  - some command
+  - sudo mysql < database.sql
 ```
 
 # Specify branches to build
