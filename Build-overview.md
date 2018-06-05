@@ -24,9 +24,12 @@ process happens no matter what language is being built.
   3. `before_script` - commands that prepare your system for testing.  e.g.
      populate a database.
   4. `script` - commands to run unit tests.
-  5. `after_success` or `after_failure` - Execute commands depending on the
-     outcome of the build.  (provided by the Post-Build Script Jenkins Plug-in).
-  6. `after_script` - Always execute these commands after the build.
+
+The following options are not implemented.  See also issue https://github.com/samrocketman/jervis/issues/130
+
+* `after_success` or `after_failure` - Execute commands depending on the outcome
+  of the build.  (provided by the Post-Build Script Jenkins Plug-in).
+* `after_script` - Always execute these commands after the build.
 
 # Define custom build lifecycle commands
 
