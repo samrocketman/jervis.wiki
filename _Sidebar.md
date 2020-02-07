@@ -22,6 +22,7 @@
 - Operationalize Jenkins
   - High availability
   - Disaster recovery
+  - [Pipeline support](Admin-pipeline-support)
 - Extending support
   - [platforms file spec](Specification-for-platforms-file)
   - [toolchains file spec](Specification-for-toolchains-file)
