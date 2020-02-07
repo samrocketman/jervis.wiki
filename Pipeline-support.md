@@ -26,8 +26,11 @@ Documentation by steps:
 - [`getMatrixAxes()`](#getMatrixAxes-step)
 - [`hasGlobalVar()`](#hasGlobalVar-step)
 - [`isBuilding()`](#isBuilding-step)
+- [`withEnvSecretWrapper()`](#withEnvSecretWrapper-step)
 
 ### getMatrixAxes step
+
+[Source code for this step][src-getMatrixAxes]
 
 This step is described in a [Jenkins community blog post][jenkins-blog].  This
 step allows you to define a list of matrix axes and generate a list of matrix
@@ -95,6 +98,8 @@ List axes = getMatrixAxes(matrix_axes, user_prompt: isBuilding('manually')) { Ma
 
 ### hasGlobalVar step
 
+[Source code for this step][src-hasGlobalVar]
+
 Allows you to check if a global variable is available provided by a shared
 library in Jenkins pipelines.  This allows you gracefully handle a missing step
 and not use it if it isn't available.  The default behavior in Jenkins is to
@@ -113,6 +118,8 @@ if(hasGlobalVar('someSharedLibraryStep')) {
 ```
 
 ### isBuilding step
+
+[Source code for this step][src-isBuilding]
 
 This is an extended enduser filter which provides logic capabilities which
 should be a part of Jenkins multibranch pipelines but are not currently in a
@@ -146,7 +153,7 @@ within `Jenkinsfile` pipeline logic.
 
 From the above filters, there are extended filtering capabilities.
 
-###### Extended filters for branches and tags
+##### Extended filters for branches and tags
 
 A branch can be filtered in three ways: any branch, specific named branch, or
 regular expression matching a branch name.
@@ -174,7 +181,7 @@ isBuilding(branch: '/^\\Qmaster\\E$|^[0-9.]+-hotfix$')
 isBuilding(tag: '/([0-9]+\\.){2}[0-9]+(-.*)?$/')
 ```
 
-###### Extended filters for manually triggered builds.
+##### Extended filters for manually triggered builds.
 
 Filtering for manually triggered builds has many options available.
 
@@ -206,7 +213,7 @@ user, then use the following filter.
 isBuilding(manually: false, combined: true)
 ```
 
-###### Combining multiple filters
+##### Combining multiple filters
 
 The `isBuilding()` step supports combining multiple filters at once.  The
 following filter will match a tag or pull request but not branch builds.
@@ -252,3 +259,63 @@ trigger event type.
 ```groovy
 isBuilding(['combined', ['pr', 'tag'], 'manually'])
 ```
+
+### withEnvSecretWrapper step
+
+[Source code for this step][src-withEnvSecretWrapper]
+
+The mask passwords plugin does not provide an easy way to both filter secrets
+from console output and have them available in the environment.  To do this you
+must use the mask passwords wrapper and `withEnv` Jenkins step.  In order to
+avoid complexity the `withEnvSecretWrapper()` step was developed to provide both
+hiding secrets from console output and making them available in shell
+environments similar to how secrets would be.
+
+Let's say you have a secrets map.
+
+```groovy
+Map secrets = [
+    MY_SECRET_VAR: supersecret,
+    SECRET_KEY: anothersecret
+]
+```
+
+To make the secrets available as environment variables `MY_SECRET_VAR` and
+`SECRET_KEY` and hidden in console output you would call the wrapper in the
+following way.
+
+```groovy
+node {
+    withEnvSecretWrapper(secrets) {
+        sh 'env'
+    }
+}
+```
+
+`withEnvSecretWrapper()` is similar to `withEnv` where it makes environment
+variables available.  Where it differs is the value of the environment variables
+is hidden in the console output and replaced with asterisks (`****`) if it is
+echoed like with `env`.
+
+Mixing plain text environment and secret environment is just as simple.
+
+```groovy
+Map secrets = [
+    AWS_SECRET_ACCESS_KEY: 'XXX'
+]
+
+List plain = ['AWS_ACCESS_KEY_ID=YYY', 'AWS_DEFAULT_REGION=us-east-1']
+
+node {
+    withEnv(plain) {
+        withEnvSecretWrapper(secrets) {
+            sh 'env'
+        }
+    }
+}
+```
+
+[src-getMatrixAxes]: https://github.com/samrocketman/jervis/blob/master/vars/getMatrixAxes.groovy
+[src-hasGlobalVar]: https://github.com/samrocketman/jervis/blob/master/vars/hasGlobalVar.groovy
+[src-isBuilding]: https://github.com/samrocketman/jervis/blob/master/vars/isBuilding.groovy
+[src-withEnvSecretWrapper]: https://github.com/samrocketman/jervis/blob/master/vars/withEnvSecretWrapper.groovy
