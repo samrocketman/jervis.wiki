@@ -24,7 +24,8 @@ additional logic and filtering for Jenkins pipelines.
 Documentation by steps:
 
 - [`getMatrixAxes()`](#getMatrixAxes-step)
-- [`hasGlobalVar`](#hasGlobalVar-step)
+- [`hasGlobalVar()`](#hasGlobalVar-step)
+- [`isBuilding()`](#isBuilding-step)
 
 ### getMatrixAxes step
 
@@ -81,7 +82,7 @@ stage("Matrix builds") {
 
 You can also optionally surface a prompt only when a build occurs manually so
 that the user can choose to customize the matrix axes.  To do this, you'll rely
-on another step provided by Jervis called `isBuilding()`.
+on another step provided by Jervis called [`isBuilding()`](#isBuilding-step).
 
 ```groovy
 List axes = getMatrixAxes(matrix_axes, user_prompt: isBuilding('manually')) { Map axis ->
@@ -109,4 +110,145 @@ if(hasGlobalVar('someSharedLibraryStep')) {
 } else {
     // you can fall back to doing something else if the step doesn't exist.
 }
+```
+
+### isBuilding step
+
+This is an extended enduser filter which provides logic capabilities which
+should be a part of Jenkins multibranch pipelines but are not currently in a
+convenient way.  This allows you to filter logic based on the kind of
+multibranch pipeline build as well as how it was triggered.
+
+Kinds of multibranch pipeline builds:
+
+* Pull Request
+* Branch
+* Tag
+
+How builds can be triggered:
+
+* SCM event.
+* A user or script manually builds.
+* A periodic build occurs due to cron configuration.
+
+For these events `isBuilding()` provides the following basic filters.
+
+```groovy
+isBuilding('pr')
+isBuilding('branch')
+isBuilding('tag')
+isBuilding('cron')
+isBuilding('manually')
+```
+
+These statements will return `true` or `false` which can be used in conditionals
+within `Jenkinsfile` pipeline logic.
+
+From the above filters, there are extended filtering capabilities.
+
+###### Extended filters for branches and tags
+
+A branch can be filtered in three ways: any branch, specific named branch, or
+regular expression matching a branch name.
+
+Match branch or tag example:
+
+```groovy
+isBuilding('branch')
+isBuilding('tag')
+```
+
+Named branch example:
+
+```groovy
+isBuilding(branch: 'master')
+isBuilding(tag: '1.0')
+```
+
+Regular expression matching branch names example.
+
+```groovy
+// match master or hotfix branches (e.g. 1.0.5-hotfix)
+isBuilding(branch: '/^\\Qmaster\\E$|^[0-9.]+-hotfix$')
+// the following only matches semantic version tags
+isBuilding(tag: '/([0-9]+\\.){2}[0-9]+(-.*)?$/')
+```
+
+###### Extended filters for manually triggered builds.
+
+Filtering for manually triggered builds has many options available.
+
+If you want a simple boolean as to whether a build was triggered, then use the
+following syntax.
+
+```groovy
+isBuilding('manually')
+```
+
+If a build is triggered manually and you want the username of who triggered the
+build, then you would use the following filter.
+
+```groovy
+isBuilding(manually: true)
+```
+
+If you want only when a build is triggered by a single specific user, then use
+the following syntax including the desired Jenkins username.
+
+```groovy
+isBuilding(manually: 'samrocketman')
+```
+
+If you want to get if a build was triggered by anything except manually by a
+user, then use the following filter.
+
+```groovy
+isBuilding(manually: false, combined: true)
+```
+
+###### Combining multiple filters
+
+The `isBuilding()` step supports combining multiple filters at once.  The
+following filter will match a tag or pull request but not branch builds.
+
+```groovy
+isBuilding(['pr', 'tag'])
+```
+
+Match a specific branch and a specific tag.
+
+```groovy
+// match master branch, hotfix branch, and tags which match semantic versioning.
+isBuilding(
+    branch: '/^\\Qmaster\\E$|^[0-9.]+-hotfix$',
+    tag: '/([0-9]+\\.){2}[0-9]+(-.*)?$/'
+    )
+```
+
+This will return a hashmap of matched values or an empty map if there are no
+matches.
+
+Combination filters can also be forced to be combined into a single boolean
+returned.  For this there's the `combined` option which can be `true` to combine
+filters or `false`.  The default behavior if not specified is `false`.  The
+following behavior is with it enabled.
+
+Only match manually triggered tags.
+
+```groovy
+isBuilding(tag: '/.*/', manually: true, combined: true)
+isBuilding(['combined', 'tag', 'manually'])
+```
+
+Match pull requests or tags, but not branches.
+
+```groovy
+isBuilding(['pr', 'tag'])
+```
+
+Match a manually built pull request or tag.  Not branches or any other build
+trigger event type.
+
+```groovy
+isBuilding(['combined', ['pr', 'tag'], 'manually'])
 ```
