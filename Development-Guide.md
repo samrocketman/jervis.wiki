@@ -79,7 +79,8 @@ Jervis supports building in all stable Groovy versions since Groovy 1.8.9.
 
 # Generate API documentation
 
-Sometimes a local development copy of jervis-api documentation is desirable.
+Sometimes a local development copy of [jervis-api documentation][jervis-api] is
+desirable.
 
     ./gradlew groovydoc
 
