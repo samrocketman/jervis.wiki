@@ -90,8 +90,11 @@ the version of Groovy defined in the `GROOVY_VERSION` environment variable.
 # Generate code coverage reports
 
 Jervis code coverage is integrated with [SonarQube][sonar].  You do not need to
-have your own SonarQube service.  Jervis provides its own [self contained
-SonarQube stack][sonar-stack] which can be provisioned via docker-compose.
+have your own SonarQube service.
+
+Jervis provides its own [self contained SonarQube stack][src-sonar] which can be
+provisioned via docker-compose.  It also has instructions on how to generate
+code coverage reports.
 
 # Integrating with Jenkins
 
