@@ -16,10 +16,12 @@ Jenkins plugins are recommended with reasoning.
   discussed further below.
 - [SCM Filter Jervis YAML][plugin-sfjy] plugin.  Provides automatic branch
   filtering from the YAML.  Filters are evaluated from the commits which provide
-  the Jervis YAML.  If a branch is allowed via [YAML `branches` filtering]
+  the Jervis YAML.  If a branch is allowed via [YAML `branches`
+  filtering][branches].
 
 TODO: More admin documentation to come...
 
 [plugin-pmbwd]: https://plugins.jenkins.io/pipeline-multibranch-defaults
 [plugin-sfjy]: https://plugins.jenkins.io/scm-filter-jervis
 [shared-pipeline]: https://jenkins.io/doc/book/pipeline/shared-libraries/
+[branches]: Build-overview#specify-branches-to-build
