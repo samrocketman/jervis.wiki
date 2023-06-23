@@ -57,7 +57,7 @@ Groovy versions supported by Jenkins.
 | Groovy 2.4.11 | Jenkins 2.61+ |
 | Groovy 2.4.21 | Jenkins 2.326+ |
 
-In general, Jervis is [regularly tested][travis-yml] with Groovy 1.8.9, latest stable major Groovy version used by Jenkins weekly, and the next release of Groovy in order to lead support for next revisions of Groovy which may be included by Jenkins in the future.
+In general, Jervis is [regularly tested][travis-yml] with Groovy 2.4.21, latest stable major Groovy version used by Jenkins weekly, and the next release of Groovy in order to lead support for next revisions of Groovy which may be included by Jenkins in the future.
 
 # Prerequisites
 
@@ -79,14 +79,14 @@ environment variable.
     export GROOVY_VERSION='4.0.6'
     ./gradlew clean check Jar
 
-Jervis supports building in all stable Groovy versions since Groovy 1.8.9.
+Jervis supports building in all stable Groovy versions 2.4.21 and later.
 
 # Generate API documentation
 
 Sometimes a local development copy of [jervis-api documentation][jervis-api] is
 desirable.
 
-    ./gradlew groovydoc
+    ./gradlew -PtestGroovydoc=1 groovydoc
 
 Open `./build/docs/groovydoc/index.html` in a web browser to view the
 documentation.  Different styled documentation will be generated depending on
