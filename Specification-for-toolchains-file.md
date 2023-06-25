@@ -13,9 +13,10 @@ toolchain key:
   matrix: simple
   cleanup:
     - cleanup command
-  tool key:
-    - some bash command
-    - readFile(/path/to/script.sh)
+    - another command
+  tool key: |-
+    some bash command
+    another command
   '*': some ${jervis_toolchain_ivalue} command
 ```
 
@@ -29,7 +30,7 @@ toolchain key:
   1. `secureSupport` - This key name must remain `secureSupport`.  **Validation:** Not required.
   1. `matrix` - This key name must remain `matrix`.  Takes three values: `disabled`, `simple`, `advanced`.  `disabled` means it is not meant to be in a matrix build configuration at all.  `simple` is the current behavior which means a list of items in YAML is part of the matrix.  `advanced` is when there is a `global` key and a `matrix` key in the YAML. **Validation:** Not required.  If it exists it must be of type String and one of three values: `disabled`, `simple`, `advanced`.
   1. `cleanup` - A list of commands that are designed to clean up data left behind from the toolchain.  **Validation:**  Not required. If it exists it must be of type String or List containing only Strings.
-  1. `tool key` - A key that contains an array or single string of the script to be executed for this `tool key`.  The [`readFile()` string](readFile-strings) is supported here.  **Validation:** Not always required.  If `default_ivalue` is set and the `*` key does not exist then this key is required.  If it exists it must be of type String or List containing only Strings.
+  1. `tool key` - A key that contains an array or single string of the script to be executed for this `tool key`.  **Validation:** Not always required.  If `default_ivalue` is set and the `*` key does not exist then this key is required.  If it exists it must be of type String or List containing only Strings.
   1. `*` - The `*` is the default key that gets referenced if a tool index value (ivalue) is not used.  **Validation:** Not always required.  If `default_ivalue` is set and the `tool key` does not exist for the `default_ivalue` then this key is required.
 
 # A more specific toolchain example
