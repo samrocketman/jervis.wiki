@@ -2,29 +2,24 @@
 
 This is the general description of the supported language format listing default commands.  This will be used to generate default commands depending on the language and files detected in the repository.
 
-```json
-{
-    "language": {
-        "friendlyName": "my friendly name",
-        "defaultKey": "somekey",
-        "somekey": {
-            "fileExistsCondition": "somefile",
-            "fallbackKey": "some other key",
-            "env": "export somevar=value",
-            "before_install": "some command",
-            "install": "some command",
-            "before_script": "some command",
-            "script": "some command",
-            "after_success": "some command",
-            "after_failure": "some command",
-            "after_script": "some command"
-        },
-        "some other key": {
-            "install": "some command",
-            "script": "some command"
-        }
-    }
-}
+```yaml
+language:
+  friendlyName: my friendly name
+  defaultKey: somekey
+  somekey:
+    fileExistsCondition: somefile
+    fallbackKey: some other key
+    env: export somevar=value
+    before_install: some command
+    install: some command
+    before_script: some command
+    script: some command
+    after_success: some command
+    after_failure: some command
+    after_script: some command
+  some other key:
+    install: some command
+    script: some command
 ```
 
 ### Generic format Legend
@@ -48,70 +43,55 @@ This is the general description of the supported language format listing default
 
 Here's an example of our supported language key when we're supporting just the `groovy` language.  This example is based on the ["Building a Groovy Project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/groovy/).  In the groovy project docs it first tries gradle, then falls back to maven, and finally falls back to ant.  The following represents that.
 
-```json
-{
-    "groovy": {
-        "friendlyName": "Groovy",
-        "defaultKey": "gradle",
-        "gradle": {
-            "fileExistsCondition": "build.gradle",
-            "fallbackKey": "maven",
-            "install": "gradle assemble",
-            "script": "gradle check"
-        },
-        "maven": {
-            "fileExistsCondition": "pom.xml",
-            "fallbackKey": "ant",
-            "install": "mvn install -DskipTests=true",
-            "script": "mvn test"
-        },
-        "ant": {
-            "script": "ant test"
-        }
-    }
-}
+```yaml
+groovy:
+  friendlyName: Groovy
+  defaultKey: gradle
+  gradle:
+    fileExistsCondition: build.gradle
+    fallbackKey: maven
+    install: gradle assemble
+    script: gradle check
+  maven:
+    fileExistsCondition: pom.xml
+    fallbackKey: ant
+    install: mvn install -DskipTests=true
+    script: mvn test
+  ant:
+    script: ant test
 ```
 
 # An example with two supported languages
 
 Now we're going to add another language, `ruby`, to the previous example.  This example is based on the ["Building a Ruby Project" Travis CI Documentation](http://docs.travis-ci.com/user/languages/ruby/).
 
-```json
-{
-    "groovy": {
-        "friendlyName": "Groovy",
-        "defaultKey": "gradle",
-        "gradle": {
-            "fileExistsCondition": "build.gradle",
-            "fallbackKey": "maven",
-            "install": "gradle assemble",
-            "script": "gradle check"
-        },
-        "maven": {
-            "fileExistsCondition": "pom.xml",
-            "fallbackKey": "ant",
-            "install": "mvn install -DskipTests=true",
-            "script": "mvn test"
-        },
-        "ant": {
-            "script": "ant test"
-        }
-    },
-    "ruby": {
-        "friendlyName": "Ruby",
-        "defaultKey": "rake1",
-        "rake1": {
-            "fileExistsCondition": "Gemfile.lock",
-            "fallbackKey": "rake2",
-            "install": "bundle install --jobs=3 --retry=3 --deployment",
-            "script": "bundle exec rake"
-        },
-        "rake2": {
-            "install": "bundle install --jobs=3 --retry=3",
-            "script": "bundle exec rake"
-        }
-    }
-}
+```yaml
+groovy:
+  friendlyName: Groovy
+  defaultKey: gradle
+  gradle:
+    fileExistsCondition: build.gradle
+    fallbackKey: maven
+    install: gradle assemble
+    script: gradle check
+  maven:
+    fileExistsCondition: pom.xml
+    fallbackKey: ant
+    install: mvn install -DskipTests=true
+    script: mvn test
+  ant:
+    script: ant test
+ruby:
+  friendlyName: Ruby
+  defaultKey: rake1
+  rake1:
+    fileExistsCondition: Gemfile.lock
+    fallbackKey: rake2
+    install: bundle install --jobs=3 --retry=3 --deployment
+    script: bundle exec rake
+  rake2:
+    install: bundle install --jobs=3 --retry=3
+    script: bundle exec rake
 ```
 
 The `groovy` and `ruby` language keys are independent of each other.  It depends on the `language: groovy` or `language: ruby` setting in the `.travis.yml`.
