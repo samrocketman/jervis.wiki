@@ -2,45 +2,33 @@
 
 This is the general description of the platform format.  This will be used when selecting the right supported languages and toolchains based on platform.  In this way, we have the flexibility of having a separate lifecycles file and toolchains file on a per platform basis.
 
-```json
-{
-    "defaults": {
-        "platform": "somePlatform",
-        "os": "someOS",
-        "stability": "stable",
-        "sudo": "nosudo"
-    },
-    "supported_platforms": {
-        "somePlatform": {
-            "someOS": {
-                "language": [
-                    "groovy",
-                    "java",
-                    "python",
-                    "ruby"
-                ],
-                "toolchain": [
-                    "env",
-                    "gemset",
-                    "rvm",
-                    "python",
-                    "jdk"
-                ]
-            }
-        }
-    },
-    "restrictions": {
-        "somePlatform": {
-            "only_organizations": [
-                "samrocketman",
-                "someorg"
-            ],
-            "only_projects": [
-                "org/project"
-            ]
-        }
-    }
-}
+```yaml
+defaults:
+  platform: somePlatform
+  os: someOS
+  stability: stable
+  sudo: nosudo
+supported_platforms:
+  somePlatform:
+    someOS:
+      language:
+        - groovy
+        - java
+        - python
+        - ruby
+      toolchain:
+        - env
+        - gemset
+        - rvm
+        - python
+        - jdk
+restrictions:
+  somePlatform:
+    only_organizations:
+      - samrocketman
+      - someorg
+    only_projects:
+      - org/project
 ```
 
 ### Generic format Legend
@@ -62,85 +50,66 @@ This is the general description of the platform format.  This will be used when 
 
 # A more specific platform example
 
-```json
-{
-    "defaults": {
-        "platform": "docker",
-        "os": "ubuntu1404",
-        "stability": "stable",
-        "sudo": "nosudo"
-    },
-    "supported_platforms": {
-        "docker": {
-            "centos6x": {
-                "language": [
-                    "groovy",
-                    "java",
-                    "python",
-                    "ruby"
-                ],
-                "toolchain": [
-                    "env",
-                    "gemset",
-                    "rvm",
-                    "python",
-                    "jdk"
-                ]
-            },
-            "ubuntu1404": {
-                "language": [
-                    "groovy",
-                    "java",
-                    "python",
-                    "ruby"
-                ],
-                "toolchain": [
-                    "env",
-                    "gemset",
-                    "rvm",
-                    "python",
-                    "jdk"
-                ]
-            }
-        },
-        "metal": {
-            "centos6x": {
-                "language": [
-                    "groovy",
-                    "java",
-                    "python",
-                    "ruby"
-                ],
-                "toolchain": [
-                    "env",
-                    "gemset",
-                    "rvm",
-                    "python",
-                    "jdk"
-                ]
-            }
-        }
-    },
-    "restrictions": {
-        "metal": {
-            "only_organizations": [
-                "samrocketman",
-                "someorg"
-            ],
-            "only_projects": [
-                "org/project"
-            ]
-        }
-    }
-}
+```yaml
+defaults:
+  platform: docker
+  os: ubuntu1404
+  stability: stable
+  sudo: nosudo
+supported_platforms:
+  docker:
+    centos6x:
+      language:
+        - groovy
+        - java
+        - python
+        - ruby
+      toolchain:
+        - env
+        - gemset
+        - rvm
+        - python
+        - jdk
+    ubuntu1404:
+      language:
+        - groovy
+        - java
+        - python
+        - ruby
+      toolchain:
+        - env
+        - gemset
+        - rvm
+        - python
+        - jdk
+  metal:
+    centos6x:
+      language:
+        - groovy
+        - java
+        - python
+        - ruby
+      toolchain:
+        - env
+        - gemset
+        - rvm
+        - python
+        - jdk
+restrictions:
+  metal:
+    only_organizations:
+      - samrocketman
+      - someorg
+    only_projects:
+      - org/project
 ```
 
 When someone loads a platform for the first time in the Job DSL code.  They could override the default platform, operating system, and agent stability.  The agent stability is a simple concept that just allows stable agents to be for the majority of the build system and unstable agents for toolchain and language experimentation.
 
 ```groovy
-import jervis.lang.lifecycleGenerator
+import net.gleske.jervis.lang.LifecycleGenerator
 def x = new lifecycleGenerator()
-x.loadPlatforms('/path/to/platform.json')
+x.loadPlatforms('/path/to/platform.yaml')
 x.label_platform = 'docker'
 x.label_os = 'ubuntu1404'
 x.label_stability = 'stable'
