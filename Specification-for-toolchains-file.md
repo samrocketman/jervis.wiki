@@ -1,27 +1,22 @@
 # Generic format
 
-This is a specification for the `toolchains.json` file.
+This is a specification for the `toolchains.yaml` file.
 
-```json
-{
-    "toolchains": {
-        "language key": ["toolchain key"]
-    },
-    "toolchain key": {
-        "default_ivalue": "tool",
-        "friendlyLabel": true,
-        "secureSupport": true,
-        "matrix": "simple",
-        "cleanup": [
-            "cleanup command"
-        ],
-        "tool key": [
-            "some bash command",
-            "readFile(/path/to/script.sh)"
-        ],
-        "*": "some ${jervis_toolchain_ivalue} command"
-    }
-}
+```yaml
+toolchains:
+  language key:
+    - toolchain key
+toolchain key:
+  default_ivalue: tool
+  friendlyLabel: true
+  secureSupport: true
+  matrix: simple
+  cleanup:
+    - cleanup command
+  tool key:
+    - some bash command
+    - readFile(/path/to/script.sh)
+  '*': some ${jervis_toolchain_ivalue} command
 ```
 
 ### Generic format Legend
@@ -33,111 +28,96 @@ This is a specification for the `toolchains.json` file.
   1. `friendlyLabel` - This key name must remain `friendlyLabel`.  If `true` then matrix labels will take the form of a friendly label (e.g. `jdk:openjdk7` instead of `jdk0`).  **Validation**: Not required.
   1. `secureSupport` - This key name must remain `secureSupport`.  **Validation:** Not required.
   1. `matrix` - This key name must remain `matrix`.  Takes three values: `disabled`, `simple`, `advanced`.  `disabled` means it is not meant to be in a matrix build configuration at all.  `simple` is the current behavior which means a list of items in YAML is part of the matrix.  `advanced` is when there is a `global` key and a `matrix` key in the YAML. **Validation:** Not required.  If it exists it must be of type String and one of three values: `disabled`, `simple`, `advanced`.
-  1. `cleanup` - A list of commands that are designed to clean up data left behind from the toolchain.  **Validation:**  Not required. If it exists it must be of type List containing only Strings.
+  1. `cleanup` - A list of commands that are designed to clean up data left behind from the toolchain.  **Validation:**  Not required. If it exists it must be of type String or List containing only Strings.
   1. `tool key` - A key that contains an array or single string of the script to be executed for this `tool key`.  The [`readFile()` string](readFile-strings) is supported here.  **Validation:** Not always required.  If `default_ivalue` is set and the `*` key does not exist then this key is required.
   1. `*` - The `*` is the default key that gets referenced if a tool index value (ivalue) is not used.  **Validation:** Not always required.  If `default_ivalue` is set and the `tool key` does not exist for the `default_ivalue` then this key is required.
 
 # A more specific toolchain example
 
-```json
-{
-    "toolchains": {
-        "groovy": ["env", "jdk"],
-        "java": ["env", "jdk"],
-        "python": ["env", "python"],
-        "ruby": ["env", "rvm", "jdk"]
-    },
-    "compiler": {
-        "gcc": [
-            "export CXX=\"g++\"",
-            "export CC=\"gcc\""
-        ],
-        "clang": [
-            "export CXX=\"clang++\"",
-            "export CC=\"clang\""
-        ]
-    },
-    "env": {
-        "secureSupport": true,
-        "matrix": "advanced",
-        "*": [
-            "export ${jervis_toolchain_ivalue}"
-        ]
-    },
-    "jdk": {
-        "default_ivalue": "openjdk7",
-        "openjdk6": [
-            "export JAVA_HOME=\"/usr/lib/jvm/java-6-openjdk-amd64/\"",
-            "export PATH=\"${JAVA_HOME}/bin:${PATH}\"",
-            "java -version"
-        ],
-        "openjdk7": [
-            "export JAVA_HOME=\"/usr/lib/jvm/java-7-openjdk-amd64/\"",
-            "export PATH=\"${JAVA_HOME}/bin:${PATH}\"",
-            "java -version"
-        ],
-        "oraclejdk7": [
-            "export JAVA_HOME=\"/opt/java-7-oraclejdk-amd64/\"",
-            "export PATH=\"${JAVA_HOME}/bin:${PATH}\"",
-            "java -version"
-        ],
-        "oraclejdk8": [
-            "export JAVA_HOME=\"/opt/java-8-oraclejdk-amd64/\"",
-            "export PATH=\"${JAVA_HOME}/bin:${PATH}\"",
-            "java -version"
-        ]
-    },
-    "python": {
-        "default_ivalue": "2.7",
-        "2.6": [
-            "source ~/virtualenv/python2.6/bin/activate",
-            "python --version",
-            "pip --version"
-        ],
-        "2.7": [
-            "source ~/virtualenv/python2.7/bin/activate",
-            "python --version",
-            "pip --version"
-        ],
-        "3.2": [
-            "source ~/virtualenv/python3.2/bin/activate",
-            "python --version",
-            "pip --version"
-        ],
-        "3.3": [
-            "source ~/virtualenv/python3.3/bin/activate",
-            "python --version",
-            "pip --version"
-        ],
-        "3.4": [
-            "source ~/virtualenv/python3.4/bin/activate",
-            "python --version",
-            "pip --version"
-        ],
-        "pypy": [
-            "source ~/virtualenv/pypy/bin/activate",
-            "python --version",
-            "pip --version"
-        ],
-        "pypy3": [
-            "source ~/virtualenv/pypy3/bin/activate",
-            "python --version",
-            "pip --version"
-        ]
-    },
-    "rvm": {
-        "default_ivalue": "1.9.3",
-        "*": [
-            "source \"$HOME/.rvm/scripts/rvm\"",
-            "if ! rvm list | grep -q \"${jervis_toolchain_ivalue}\";then",
-            "  rvm install \"${jervis_toolchain_ivalue}\"",
-            "  rvm \"${jervis_toolchain_ivalue}\" do gem install bundler",
-            "fi",
-            "rvm use ${jervis_toolchain_ivalue}",
-            "ruby --version"
-        ]
-    }
-}
+```yaml
+toolchains:
+  groovy:
+    - env
+    - jdk
+  java:
+    - env
+    - jdk
+  python:
+    - env
+    - python
+  ruby:
+    - env
+    - rvm
+    - jdk
+compiler:
+  gcc: |-
+    export CXX="g++"
+    export CC="gcc"
+  clang: |-
+    export CXX="clang++"
+    export CC="clang"
+env:
+  secureSupport: true
+  matrix: advanced
+  '*': export ${jervis_toolchain_ivalue}
+jdk:
+  default_ivalue: openjdk7
+  openjdk6: |-
+    export JAVA_HOME="/usr/lib/jvm/java-6-openjdk-amd64/"
+    export PATH="${JAVA_HOME}/bin:${PATH}"
+    java -version
+  openjdk7: |-
+    export JAVA_HOME="/usr/lib/jvm/java-7-openjdk-amd64/"
+    export PATH="${JAVA_HOME}/bin:${PATH}"
+    java -version
+  oraclejdk7: |-
+    export JAVA_HOME="/opt/java-7-oraclejdk-amd64/"
+    export PATH="${JAVA_HOME}/bin:${PATH}"
+    java -version
+  oraclejdk8: |-
+    export JAVA_HOME="/opt/java-8-oraclejdk-amd64/"
+    export PATH="${JAVA_HOME}/bin:${PATH}"
+    java -version
+python:
+  default_ivalue: '2.7'
+  '2.6': |-
+    source ~/virtualenv/python2.6/bin/activate
+    python --version
+    pip --version
+  '2.7': |-
+    source ~/virtualenv/python2.7/bin/activate
+    python --version
+    pip --version
+  '3.2': |-
+    source ~/virtualenv/python3.2/bin/activate
+    python --version
+    pip --version
+  '3.3': |-
+    source ~/virtualenv/python3.3/bin/activate
+    python --version
+    pip --version
+  '3.4': |-
+    source ~/virtualenv/python3.4/bin/activate
+    python --version
+    pip --version
+  pypy: |-
+    source ~/virtualenv/pypy/bin/activate
+    python --version
+    pip --version
+  pypy3: |-
+    source ~/virtualenv/pypy3/bin/activate
+    python --version
+    pip --version
+rvm:
+  default_ivalue: 1.9.3
+  '*': |-
+    source "$HOME/.rvm/scripts/rvm"
+    if ! rvm list | grep -q "${jervis_toolchain_ivalue}";then
+      rvm install "${jervis_toolchain_ivalue}"
+      rvm "${jervis_toolchain_ivalue}" do gem install bundler
+    fi
+    rvm use ${jervis_toolchain_ivalue}
+    ruby --version
 ```
 
 The `toolchains` key expresses which order in which different keys will be written out.  For instance, `"java": ["env","jdk"]` means that in the shell builder script first the `env` toolchain commands will be written out and then the `jdk` toolchain commands will be written out.  The `toolchains` key also determins what is a matrix builder.  If the toolchain in the yaml file only contains a single item then it is not a matrix build.  If the toolchain in the yaml file only contains multiple items then it is a matrix build job.
@@ -146,7 +126,7 @@ If `default_ivalue` key exists then the command will automatically be written ou
 
 If `secureSupport` key exists and is `true` then it means that this toolchain supports [secure fields](Secure-secrets-in-repositories).
 
-As the user specifies toolchains in their yaml file keys inside of the toolchains.json will be looked up.  If the toolchain key does not exist then jervis will check if the `*` key exists.  If the `*` key exists then it will use that key for generating commands.  If the `*` key does not exist then it will simply not write out anything.
+As the user specifies toolchains in their yaml file keys inside of the `toolchains.yaml` will be looked up.  If the toolchain key does not exist then jervis will check if the `*` key exists.  If the `*` key exists then it will use that key for generating commands.  If the `*` key does not exist then it will simply not write out anything.
 
 If you include the text `${jervis_toolchain_ivalue}` it will be interpolated with the index value of the toolchain being used.  For example, if the version of rvm in the yaml file is set to `2.1.5` then all instances of `${jervis_toolchain_ivalue}` will be replaced with `2.1.5`.
 
