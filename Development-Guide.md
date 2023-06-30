@@ -57,7 +57,7 @@ Groovy versions supported by Jenkins.
 | Groovy 2.4.11 | Jenkins 2.61+ |
 | Groovy 2.4.21 | Jenkins 2.326+ |
 
-Jervis is [regularly tested][github-actions] with Groovy 2.4.21 (and also Groovy 2.5, 3.0, and 4.0).
+Jervis is [regularly tested][github-actions] with Groovy 2.4.21 (and also Groovy 2.5, 3.0, and 4.0) on both OpenJDK11 and OpenJDK17.
 
 # Prerequisites
 
