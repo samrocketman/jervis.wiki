@@ -44,8 +44,8 @@ Java Virtual Machine (JVM) versions supported by Jenkins.
 | --- | --- | --- |
 | JDK 7 | prior to Jenkins 2.54 | Not supported |
 | [JDK 8 required][jenkins-java-8] | Jenkins 2.54+ | Jervis 1.7 |
-| [OpenJDK 11 required][jenkins-java-11] | Jenkins 2.357+ | Jervis 2.0+ |
-| [OpenJDK 17][jenkins-java-11] | Jenkins 2.346.1+ | Jervis 2.0+ |
+| [OpenJDK11 required][jenkins-java-11] | Jenkins 2.357+ | Jervis 2.0+ |
+| [OpenJDK17][jenkins-java-11] | Jenkins 2.346.1+ | Jervis 2.0+ |
 
 Groovy versions supported by Jenkins.
 
