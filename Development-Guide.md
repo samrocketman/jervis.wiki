@@ -57,7 +57,7 @@ Groovy versions supported by Jenkins.
 | Groovy 2.4.11 | Jenkins 2.61+ |
 | Groovy 2.4.21 | Jenkins 2.326+ |
 
-In general, Jervis is [regularly tested][travis-yml] with Groovy 2.4.21, latest stable major Groovy version used by Jenkins weekly, and the next release of Groovy in order to lead support for next revisions of Groovy which may be included by Jenkins in the future.
+Jervis is [regularly tested][github-actions] with Groovy 2.4.21 (and also Groovy 2.5, 3.0, and 4.0).
 
 # Prerequisites
 
@@ -121,4 +121,4 @@ Refer to the [`.travis.yml` file][travis-yml] which is the Jervis build script.
 [sonar]: https://www.sonarqube.org/
 [src-exceptions]: https://github.com/samrocketman/jervis/tree/master/src/main/groovy/net/gleske/jervis/exceptions
 [src-sonar]: https://github.com/samrocketman/jervis/tree/master/sonarqube
-[travis-yml]: https://github.com/samrocketman/jervis/blob/master/.travis.yml
+[github-actions]: https://github.com/samrocketman/jervis/blob/main/.github/workflows/ci.yaml
