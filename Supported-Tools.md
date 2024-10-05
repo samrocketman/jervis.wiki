@@ -38,4 +38,4 @@ language: ruby
 node_js: 0.10
 ```
 
-[toolchains]: https://github.com/samrocketman/jervis/blob/master/src/main/resources/toolchains.json
+[toolchains]: https://github.com/samrocketman/jervis/blob/main/resources/toolchains-ubuntu2204-stable.yaml
