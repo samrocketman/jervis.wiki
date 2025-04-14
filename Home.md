@@ -16,6 +16,6 @@ Jervis is [Sam Gleske](https://github.com/samrocketman)'s vision of a good way t
 - Highly flexible and open configurations so anybody can use or contribute.  Not all companies have the same requirements so Jervis is designed to support multiple platforms and operating systems.
 - Flexible build environment which allows developers to support themselves.  Non-privileged containers should provide root access to build environments so developers can support themselves if the system does not support their project.  A developer should be able to install their own tooling in their build environment as part of setting up their build if necessary.
 
-This vision is not just a theory.  Jervis is used in practice by more than one Fortune 50 company with thousands of users and even more projects per Jenkins master.
+This vision is not just a theory.  Jervis is used in practice by more than one Fortune 50 company with thousands of users and even more projects per Jenkins controller.
 
 Refer to the [README to learn more about Jervis itself](https://github.com/samrocketman/jervis#more-about-jervis).
